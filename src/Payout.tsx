@@ -103,10 +103,7 @@ export function PayoutBreakdown({
   return (
     <div className="waterfall">
       <Line name="Guest pays" value={money(result.total, true)} strong />
-      <Line
-        name="Guest platform fee (included above)"
-        value={money(result.platform, true)}
-      />
+      <Line name="Included guest fee" value={money(result.platform, true)} />
       <Line name="Your listed price" value={money(result.price, true)} />
       <Line
         name={product ? "All-in commission" : "Commission"}
@@ -180,8 +177,10 @@ export function PlanCard({
 
 export function PayoutCalculator({
   price: initial = "1000",
+  hostView = false,
 }: {
   price?: string;
+  hostView?: boolean;
 }) {
   const [priceInput, setPrice] = useState(initial);
   const [volumeInput, setVolume] = useState("3");
@@ -204,6 +203,166 @@ export function PayoutCalculator({
   const winner =
     difference === null || difference === 0 ? null : Number(difference > 0);
   const active = selected ?? winner ?? 0;
+
+  const billing = (
+    <label>
+      Pro billing
+      <select
+        value={annual ? "year" : "month"}
+        onChange={(e) => setAnnual(e.target.value === "year")}
+      >
+        <option value="month">₹199 billed monthly</option>
+        <option value="year">₹1,199 billed annually</option>
+      </select>
+    </label>
+  );
+  const controls = (
+    <div className="decision-inputs">
+      <label>
+        What you sell
+        <select
+          value={product ? "product" : "appointment"}
+          onChange={(e) => setProduct(e.target.value === "product")}
+        >
+          <option value="appointment">Appointments</option>
+          <option value="product">Digital products</option>
+        </select>
+      </label>
+      <label>
+        Price per {product ? "sale" : "session"} (₹)
+        <input
+          value={priceInput}
+          inputMode="decimal"
+          onChange={(e) => setPrice(e.target.value)}
+          aria-invalid={price === null}
+        />
+        {price === null && (
+          <small>
+            Enter ₹0 or a price of ₹100 or more, up to two decimal places.
+          </small>
+        )}
+      </label>
+      <label>
+        {product ? "Sales" : "Sessions"} per month
+        <input
+          value={volumeInput}
+          inputMode="numeric"
+          onChange={(e) => setVolume(e.target.value)}
+          aria-invalid={volume === null}
+        />
+        {volume === null && (
+          <small>Enter a whole number from 0 to 9,999.</small>
+        )}
+      </label>
+      {!hostView && billing}
+      {!product && (
+        <>
+          <label className="check-option">
+            <input
+              type="checkbox"
+              checked={pan}
+              onChange={(e) => setPan(e.target.checked)}
+            />{" "}
+            PAN on file
+          </label>
+          <label className="check-option">
+            <input
+              type="checkbox"
+              checked={gst}
+              onChange={(e) => setGst(e.target.checked)}
+            />{" "}
+            GST registered (+0.5% TCS)
+          </label>
+          <div className="term-row">
+            <Tooltip term="TDS" />
+            <Tooltip term="TCS" />
+          </div>
+        </>
+      )}
+      {!product && !pan && (
+        <p className="setup-warning">
+          Add your PAN before your first paid booking and complete KYC for
+          payouts.
+        </p>
+      )}
+    </div>
+  );
+  const choices = (
+    <div className="plan-cards">
+      {[false, true].map((pro, i) => (
+        <PlanCard
+          key={i}
+          pro={pro}
+          product={product}
+          selected={active === i}
+          recommended={winner === i}
+          onSelect={() => setSelected(i)}
+          net={
+            plans && volume !== null
+              ? Math.round(
+                  plans[i].payout * volume - (pro ? subscription / 12 : 0),
+                )
+              : undefined
+          }
+          savings={
+            difference === null
+              ? undefined
+              : Math.round(Math.abs(difference) / 12)
+          }
+        />
+      ))}
+    </div>
+  );
+  if (hostView)
+    return (
+      <section id="plans" className="sheet-grid">
+        <div>
+          <h2>
+            <span>1</span> Your service
+          </h2>
+          {controls}
+        </div>
+        <div>
+          <h2>
+            <span>2</span> Compare plans
+          </h2>
+          <div className="decision-inputs">{billing}</div>
+          {choices}
+          <small aria-live="polite">
+            {difference === 0 ? "Both plans cost the same. " : null}
+            {annual ? "Yearly cost averaged over 12 months. " : null}
+            {!product && (
+              <>
+                Pro pays off from <b>{annual ? "₹1,111" : "₹2,212"}</b> in
+                monthly appointment sales.
+              </>
+            )}
+          </small>
+        </div>
+        <div>
+          <h2>
+            <span>3</span> Your payout
+          </h2>
+          <div className="sheet-receipt" aria-live="polite">
+            <div className="stub">
+              <b>{active ? "Pro" : "Starter"}</b>
+              <span>{product ? "Digital product" : "Appointment"}</span>
+            </div>
+            {plans ? (
+              <PayoutBreakdown result={plans[active]} product={product} />
+            ) : (
+              <p>Enter a valid price to see your payout.</p>
+            )}
+          </div>
+          <a className="btn" href="#payout-timing">
+            When will I get paid? ↓
+          </a>
+          <a className="schedule-link" href="#terms">
+            View fee schedule
+          </a>
+        </div>
+      </section>
+    );
   return (
     <section id="plans" className="decision-section">
       <h2>Which plan costs less?</h2>
@@ -215,110 +374,9 @@ export function PayoutCalculator({
         </span>
       </div>
       <div className="decision-layout">
-        <div className="decision-inputs">
-          <label>
-            What you sell
-            <select
-              value={product ? "product" : "appointment"}
-              onChange={(e) => setProduct(e.target.value === "product")}
-            >
-              <option value="appointment">Appointments</option>
-              <option value="product">Digital products</option>
-            </select>
-          </label>
-          <label>
-            Price per {product ? "sale" : "session"} (₹)
-            <input
-              value={priceInput}
-              inputMode="decimal"
-              onChange={(e) => setPrice(e.target.value)}
-              aria-invalid={price === null}
-            />
-            {price === null && (
-              <small>
-                Enter ₹0 or a price of ₹100 or more, up to two decimal places.
-              </small>
-            )}
-          </label>
-          <label>
-            {product ? "Sales" : "Sessions"} per month
-            <input
-              value={volumeInput}
-              inputMode="numeric"
-              onChange={(e) => setVolume(e.target.value)}
-              aria-invalid={volume === null}
-            />
-            {volume === null && (
-              <small>Enter a whole number from 0 to 9,999.</small>
-            )}
-          </label>
-          <label>
-            Pro billing
-            <select
-              value={annual ? "year" : "month"}
-              onChange={(e) => setAnnual(e.target.value === "year")}
-            >
-              <option value="month">₹199 billed monthly</option>
-              <option value="year">₹1,199 billed annually</option>
-            </select>
-          </label>
-          {!product && (
-            <>
-              <label className="check-option">
-                <input
-                  type="checkbox"
-                  checked={pan}
-                  onChange={(e) => setPan(e.target.checked)}
-                />{" "}
-                PAN on file
-              </label>
-              <label className="check-option">
-                <input
-                  type="checkbox"
-                  checked={gst}
-                  onChange={(e) => setGst(e.target.checked)}
-                />{" "}
-                GST registered (+0.5% TCS)
-              </label>
-              <div className="term-row">
-                <Tooltip term="TDS" />
-                <Tooltip term="TCS" />
-              </div>
-            </>
-          )}
-          {!product && !pan && (
-            <p className="setup-warning">
-              Add your PAN before your first paid booking and complete KYC for
-              payouts.
-            </p>
-          )}
-        </div>
+        {controls}
         <div>
-          <div className="plan-cards">
-            {[false, true].map((pro, i) => (
-              <PlanCard
-                key={i}
-                pro={pro}
-                product={product}
-                selected={active === i}
-                recommended={winner === i}
-                onSelect={() => setSelected(i)}
-                net={
-                  plans && volume !== null
-                    ? Math.round(
-                        plans[i].payout * volume -
-                          (pro ? subscription / 12 : 0),
-                      )
-                    : undefined
-                }
-                savings={
-                  difference === null
-                    ? undefined
-                    : Math.round(Math.abs(difference) / 12)
-                }
-              />
-            ))}
-          </div>
+          {choices}
           <small aria-live="polite">
             {difference === 0
               ? "Both plans cost the same at this volume. "

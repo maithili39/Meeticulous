@@ -1,6 +1,7 @@
-import { ArrowDownRight, ReceiptText } from "lucide-react";
+import { ArrowDownRight } from "lucide-react";
 import { live, payments } from "./shared";
 import { PayoutCalculator, Setup, Timeline, Tooltip } from "./Payout";
+import "./host.css";
 import schedule from "./schedule.json";
 
 const sections = [
@@ -32,31 +33,28 @@ export function HostFees() {
   const price = new URLSearchParams(location.search).get("price") ?? "1000";
   return (
     <main id="content">
-      <section className="fee-hero">
-        <div className="wrap">
-          <div className="intro">
-            <span className="tag">
-              <ReceiptText size={17} /> Host fees
-            </span>
-            <h1>
-              See what <em>you keep.</em>
+      <section className="fee-studio">
+        <div className="fee-sheet">
+          <div className="pearl-loop" aria-hidden="true">
+            {Array.from({ length: 45 }, (_, i) => (
+              <i
+                key={i}
+                style={{
+                  transform: "rotate(" + i * 8 + "deg) translateY(104px)",
+                }}
+              />
+            ))}
+          </div>
+          <div className="sheet-title">
+            <h1 aria-label="See what you keep.">
+              <span className="initial">S</span>ee what you keep.
             </h1>
-            <p>Host Fee &amp; Payment Schedule · Updated 8 December 2026</p>
+            <p>
+              Guest fee <strong>+₹10</strong> on appointments of ₹300 or more ·
+              Starter <strong>9%</strong> · Pro <strong>0%</strong>
+            </p>
           </div>
-          <div className="fee-facts">
-            <div>
-              <strong>+₹10</strong>
-              <p>Guest fee on appointments of ₹300 or more, GST included</p>
-            </div>
-            <div>
-              <strong>9%</strong>
-              <p>Starter appointment commission</p>
-            </div>
-            <div>
-              <strong>0%</strong>
-              <p>Pro appointment commission</p>
-            </div>
-          </div>
+          <PayoutCalculator price={price} hostView />
         </div>
       </section>
       <div className="wrap fee-body">
@@ -84,7 +82,7 @@ export function HostFees() {
               </a>
             ))}
           </div>
-          <PayoutCalculator price={price} />
+
           <a className="preview-host" href={payments + "#booking"}>
             Preview a host booking page →
           </a>
@@ -154,6 +152,7 @@ export function HostFees() {
           </section>
           <section id="terms" className="decision-section schedule">
             <h2>Full fee schedule</h2>
+            <small>Updated 8 December 2026</small>
             <p>
               Effective on acceptance during host onboarding. The schedule forms
               part of the{" "}
