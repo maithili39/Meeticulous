@@ -46,3 +46,5 @@ The Host Fees summary responds to price and sale type. Its guest fee changes to 
 Use Node.js 22 and run `npm ci`, then `npm run dev`. Run `npm test` and `npm run build` before using `npm run preview`.
 
 Vercel serves `dist` after `npm run build`. Live pages are available at [Host Fees](https://meeticulous-nine.vercel.app/host-fees) and [Payments](https://meeticulous-nine.vercel.app/features/payments). For feedback, sign in to GitHub and use the design feedback link above. Include the page and screen width. Feedback is public.
+
+Evaluator share links load the official Vercel Toolbar. The review session persists while browsing between the two pages. Vercel sign-in and deployment sharing permissions control commenting.

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles.css";
+import "./review";
 import "./responsive.css";
 import "./booking.css";
 import { Footer } from "./Footer";
@@ -42,3 +43,4 @@ function App() {
   );
 }
 createRoot(document.getElementById("root")!).render(<App />);
+
