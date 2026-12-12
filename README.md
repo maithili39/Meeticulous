@@ -2,6 +2,10 @@
 
 **A warm introduction before a paid conversation.** A responsive redesign of **Explore (Category 1)** and **Host Badges (Category 2)**, built with React, TypeScript, and Vite.
 
+**Private hosted preview:** [Explore](https://meeticulous-warm-introduction.limbersaffron17.chatgpt.site/explore) · [Host Badges](https://meeticulous-warm-introduction.limbersaffron17.chatgpt.site/sndatarkar/badges) · [Component guide](https://meeticulous-warm-introduction.limbersaffron17.chatgpt.site/design-system). Kept owner-only at the author's request; evaluator access must be granted separately before submission.
+
+**Review comments:** [GitHub Issues](https://github.com/maithili39/Meeticulous/issues/new/choose) is enabled. The source, rationale, and screenshots in this public repository can be reviewed without access to the private preview.
+
 ## Run locally
 
 Requires Node.js 20.15+ and npm.
@@ -41,7 +45,7 @@ The root route also renders Explore. Use an SPA fallback to `index.html` on stat
 
 ## Submission screens
 
-Actual browser captures, with viewport widths of 375px and 1280px. These are full-page JPGs, not mockups.
+Actual browser captures, with viewport widths of 375px and 1280px. These are full-page JPGs, not mockups. The browser export excludes its scrollbar, so image pixel width is narrower than the tested viewport.
 
 | Page | Mobile | Desktop |
 | --- | --- | --- |
