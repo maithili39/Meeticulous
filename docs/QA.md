@@ -1,24 +1,8 @@
-# Validation record
+# Validation
 
-Date: 12 December 2026.
+Browser checks covered both routes at 375px and 1280px. Neither route had horizontal overflow or unloaded images at those widths. Full-page screenshots are in screenshots/. The export may omit the scrollbar.
 
-| Check | Result |
-| --- | --- |
-| Explore at 375 / 768 / 1280 | Responsive layout reviewed; no horizontal overflow observed |
-| Badges at 375 / 768 / 1280 | Responsive layout reviewed; no horizontal overflow observed |
-| Search “review” + Tech & development + Free | One matching Code review service |
-| Clear all | Restores all nine services and featured order |
-| Save Mock Interview, then Saved | One shortlisted service |
-| Remove last saved service | Empty shortlist with working recovery |
-| Unmatched query | No-results state with working reset |
-| Price ascending | Free services first, followed by ₹699 and ₹999 |
-| Explore more services | All nine cards displayed |
-| Mobile navigation | Menu opens; Host Badges navigates successfully |
-| Dialog Escape | Dialog closes and focus returns to Filters |
-| Badge disclosure | Reliable Host explanation expands and collapses |
-| Images | No broken images in checked pages |
-| Browser console | No captured error-level messages in checked preview |
+The mobile menu opened and closed. Card selection carried through simulated confirmation and receipt. The Host Fees link opened the calculator. Entering ₹99 hid the result, reset restored the default, and switching to a digital product returned ₹940 on Pro for ₹1,000.
 
-Six automated tests cover discovery behavior. TypeScript is checked by the production build.
-
-Limits: no screen-reader user testing, no exhaustive automated accessibility audit, no older-browser matrix, and no user study. The frontend uses native semantics and focus behavior, visible focus rings, a skip link, reduced-motion support, labeled form controls, and text labels for icon buttons. Source availability and prices are not revalidated during browsing.
+Six Node tests cover the published examples, the fee threshold and gateway base, PAN and GST, digital sales, free bookings, and invalid amounts. No payment was made.
+Changing to Quick question on 21 January at 10 am carried the ₹250 price and zero guest fee through checkout and receipt.

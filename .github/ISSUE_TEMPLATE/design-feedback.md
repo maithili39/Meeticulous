@@ -1,17 +1,13 @@
 ---
 name: Design feedback
-about: Comment on the Meeticulous redesign
+about: Review the Payments and Host Fees designs
 title: '[Feedback] '
-labels: ''
-assignees: ''
 ---
 
-**Page:** Explore / Host Badges / Component guide
+**Page** — Payments / Host Fees / Component guide
 
-**Viewport:** 375px mobile / 1280px desktop / other
+**Screen width** — 375px / 1280px / other
 
-**Component or section:**
+**Section or interaction**
 
-**What worked or needs improvement:**
-
-**Suggested change (optional):**
+**Feedback**

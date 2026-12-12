@@ -1,95 +1,46 @@
-# Meeticulous — A warm introduction
+# Meeticulous Payments and Host Fees
 
-**A warm introduction before a paid conversation.** A responsive redesign of **Explore (Category 1)** and **Host Badges (Category 2)**, built with React, TypeScript, and Vite.
+A React, TypeScript and Vite redesign for hosts in India. Try the ₹1,500 checkout and follow the example through to a Starter and Pro payout comparison.
 
-**Private hosted preview:** [Explore](https://meeticulous-warm-introduction.limbersaffron17.chatgpt.site/explore) · [Host Badges](https://meeticulous-warm-introduction.limbersaffron17.chatgpt.site/sndatarkar/badges) · [Component guide](https://meeticulous-warm-introduction.limbersaffron17.chatgpt.site/design-system). Kept owner-only at the author's request; evaluator access must be granted separately before submission.
+| Page | Private preview | Mobile | Desktop |
+|---|---|---|---|
+| Category 1 · Payments | [Demo](https://meeticulous-warm-introduction.limbersaffron17.chatgpt.site/features/payments) | [375px](docs/screenshots/payments-375.jpg) | [1280px](docs/screenshots/payments-1280.jpg) |
+| Category 2 · Host Fees | [Calculator](https://meeticulous-warm-introduction.limbersaffron17.chatgpt.site/host-fees) | [375px](docs/screenshots/host-fees-375.jpg) | [1280px](docs/screenshots/host-fees-1280.jpg) |
 
-**Review comments:** [GitHub Issues](https://github.com/maithili39/Meeticulous/issues/new/choose) is enabled. The source, rationale, and screenshots in this public repository can be reviewed without access to the private preview.
+[Comment on GitHub](https://github.com/maithili39/Meeticulous/issues/new/choose) · [Component guide](https://meeticulous-warm-introduction.limbersaffron17.chatgpt.site/design-system) · [Source review](docs/AUDIT.md) · [Checks](docs/QA.md)
 
-## Run locally
+## Payments rationale
 
-Requires Node.js 20.15+ and npm.
+- Hosts need to know when a client pays and when the funds become available.
+- The original checkout and payout calculator start with different amounts, making the money harder to follow.
+- The interactive checkout shows payment choices, confirmation and a receipt in one place.
+- A three-step explanation distinguishes booking confirmation from payout release.
+- The example link carries the same price into the fee comparison.
 
-```sh
-npm ci
-npm run dev
-npm test
-npm run build
-```
+## Host Fees rationale
 
-| Route | Purpose |
-| --- | --- |
-| `/explore` | Search, compare, filter, sort, and shortlist services |
-| `/sndatarkar/badges` | Understand Shubham's verification and hosting history |
-| `/design-system` | Component states, design tokens, and the rationale |
+- Hosts setting prices have to compare two separate worked examples and interpret several exceptions.
+- One editable price updates both plans alongside the guest total.
+- The service type changes the calculation and hides irrelevant tax controls.
+- Explanations cover thresholds, KYC, adjustments and refunds alongside the official agreement.
 
-The root route also renders Explore. Use an SPA fallback to `index.html` on static hosting. Vercel and Netlify configuration are included.
+## Category 1 components
 
-## Design rationale
+| Component | Variations |
+|---|---|
+| Checkout | UPI, card, net banking or wallet. Confirmation, receipt and restart retain the method. |
+| Segmented | Selected and unselected demo stages or service types |
+| Line | Standard charge, emphasised total or guest payment |
+| Questions | Independent open and closed answers |
+| Header | Desktop dropdowns, mobile menu, outside click and Escape |
+| Footer | Shared product, support and legal links |
 
-### Explore — five lines
+## Development
 
-1. The live listing repeats large placeholder images, provides only search, and moves visitors toward booking before comparison.
-2. For guests seeking guidance, the redesign makes the service, host, price, and next step consistently scannable.
-3. Categories, combined price filters, sorting, and a saved shortlist help people narrow their choice.
-4. Topic illustrations replace repeated placeholder images; “View session” leads to the real service details.
-5. The original wordmark, Poppins, burgundy, and warm conversational copy preserve Meeticulous's identity.
+Use Node 20.15+ and npm. Run `npm ci`, `npm run dev`, `npm test` and `npm run build`. Serve dist with a fallback to index.html. Routes are `/features/payments`, `/host-fees` and `/design-system`. The root opens Payments.
 
-### Host Badges — five lines
+The checkout simulates a payment locally. No credentials or transaction details are collected. The calculator uses integer paise, rounds each deduction separately and excludes subscription charges. Actual processing fees vary. The linked official schedule governs.
 
-1. The original badge grid hides criteria and earned dates in dialogs and leaves verification scope unclear.
-2. This page serves guests checking a host before investing their time or money.
-3. A host summary and visible criteria and dates make the evidence easy to compare.
-4. Account verification and hosting consistency are distinguished, with limitations in expandable explanations.
-5. Links back to the host and Explore connect reassurance with the next step.
+Brand assets belong to their respective owners. The logo and demo scenario come from Meeticulous. UPI, RuPay and Paytm marks come from Wikimedia Commons. Google Pay, Visa and Mastercard use the Iconify Logos collection. Bricolage Grotesque and Poppins licenses are in public/assets.
 
-## Submission screens
-
-Actual browser captures, with viewport widths of 375px and 1280px. These are full-page JPGs, not mockups. The browser export excludes its scrollbar, so image pixel width is narrower than the tested viewport.
-
-| Page | Mobile | Desktop |
-| --- | --- | --- |
-| Explore | [375px](docs/screenshots/explore-375.jpg) | [1280px](docs/screenshots/explore-1280.jpg) |
-| Host Badges | [375px](docs/screenshots/badges-375.jpg) | [1280px](docs/screenshots/badges-1280.jpg) |
-
-## Components and useful states
-
-| Pattern | Implementation / variations |
-| --- | --- |
-| Header / Footer | Shared brand, active route, collapsible mobile navigation, live external links |
-| ServiceCard | Paid/free, saved/unsaved, optional host badge link, avatar fallback |
-| ServiceArt | Six reusable SVG topic illustrations, six pastel surface variants |
-| Avatar | Source host image or initials; initials remain if the image fails |
-| Search control | Empty, entered query, clear control, form submit to results |
-| Filter controls | Four categories; selected state via `aria-pressed`; price dialog; reset |
-| Results controls | Announced count, three sorting options, clear all, progressive disclosure |
-| EmptyState | No search matches / empty shortlist, recovery button |
-| BadgeCard | Account verification / consistency, published criteria, earned date, expandable context |
-| Native dialog / details | Browser focus trap, Escape, focus return / keyboard disclosure |
-
-See `/design-system` for rendered examples. Shared components live in `src/main.tsx`; content is in `src/data.ts`; search/filter/sort logic is isolated in `src/discovery.mjs`.
-
-## Evidence, scope, and limitations
-
-- Reviewed the live [Explore](https://meeticulous.com/explore) and [Host Badges](https://meeticulous.com/sndatarkar/badges) pages on **12 December 2026**. Opened all three badge details to verify criteria and dates.
-- Nine public services are included from the first source results page, which reported 21 services. The redesign labels this as a curated snapshot and reports only the included count.
-- Prices, host names, service titles, locations, and badge records are source snapshots. Categories, the displayed order, illustrations, and some descriptive copy are editorial design decisions.
-- No invented availability, duration, reviews, professional credentials, or guarantees. Confirm current terms and price on the host's live page.
-- This is a frontend prototype with local data, not a booking backend. Saved sessions use browser local storage and do not sync between devices.
-- Live Meeticulous handles booking, registration, privacy, and terms. This app never collects payments or personal data.
-- No user study was conducted. Usability improvements are design hypotheses supported by the audit and interaction checks, not measured conversion claims.
-- Meeticulous branding, host avatar, and badge artwork remain the property of their owners and are used for this evaluation concept. Poppins is under the SIL Open Font License; see `public/assets/OFL.txt`.
-
-## Validation
-
-`npm run build` checks TypeScript and creates the production bundle. `npm test` covers combined filters, search normalization, zero-results recovery, saved subsets, free pricing, the inclusive price boundary, and non-mutating sort.
-
-Manual browser checks: both routes at 375px, 768px, and 1280px; combined search/category/price selection; sorting; loading all nine cards; shortlist add/remove; empty-state recovery; mobile navigation; Escape and focus return; expanded badge explanation; broken-image and console-error checks. See [QA notes](docs/QA.md).
-
-## Review comments
-
-Use this repository's **Issues** for comments, mentioning the route, viewport, and component. Do not submit personal booking information in a public issue. A lightweight feedback issue template is included. If the evaluator requires Figma-style annotations, confirm their preferred review platform; the assignment did not name one.
-
-## Deployment
-
-`npm run build` outputs `dist/`. The included Vercel config builds and rewrites deep links to the SPA; Netlify reads `netlify.toml`. `.openai/hosting.json` identifies the separately hosted Sites preview. Keep the preview's actual sharing settings in mind when sharing with evaluators.
+The BookingEditor component opens from Try a booking or Edit. Sample services, January 2027 dates and IST times demonstrate fee changes. [Booking preview](docs/screenshots/booking-1280.jpg).

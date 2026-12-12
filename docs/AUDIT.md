@@ -1,47 +1,17 @@
-# Live-page audit · 12 December 2026
+# Source review · 12 December 2026
 
-## Explore
+The indexed text of the two official pages provided the content and interaction inventory. Browser permissions prevented a fresh visual review of the originals. The design uses the previously captured Meeticulous navigation, wordmark, berry palette and local fonts.
 
-Source: https://meeticulous.com/explore
+## [Payments](https://meeticulous.com/features/payments)
 
-Observed:
+The example uses a ₹1,500 discovery call while the later calculator starts at ₹1,000. The five timeline entries include three at the same minute. Payout and invoice details recur across the comparison, timeline, feature descriptions and FAQs.
 
-1. Only text search was exposed above results; no visible category or price filters. Guests must know what to type or browse mixed services.
-2. Several large service thumbnails repeated the Meeticulous placeholder image. They consumed space without distinguishing the offering.
-3. Cards used “Book Now” while users were still comparing brief descriptions. The page did not foreground a path to understanding host badge criteria.
+The redesigned example links to the same ₹1,500 price. Three stages distinguish payment, verification and release. The receipt separates GST from the platform charge. The live payment provider handles real transactions outside the prototype.
 
-Response: editorial categories plus price filters, distinct topic illustrations, consistent host/description/price structure, a “View session” step, and a linked badge explanation. Shortlisting supports comparison across visits on the same device.
+## [Host Fee & Payment Schedule](https://meeticulous.com/host-fees)
 
-Content inventory: first page contained nine of 21 listed services, across three named hosts; free services and starting prices ₹699, ₹999, ₹1,499, and ₹1,999; Nagpur and online metadata. The recurring “Available this week” claim was not copied because a static prototype cannot keep it current. Duration was not exposed in the listing and was not invented.
+The plan table mixes appointments with all-in digital sales. Separate examples require comparing deductions across sections. PAN and GST assumptions appear in surrounding prose.
 
-## Host Badges
+The calculator brings those conditions into view. Paid services start at ₹100. At ₹300 the guest fee becomes ₹10 including GST. The gateway estimate uses 2% of the guest total. Appointment commission uses 9% on Starter or zero on Pro. TDS uses 0.1% with PAN and 5% otherwise. GST registration adds 0.5% TCS. Digital sales retain 88% or 94% without additional deductions.
 
-Source: https://meeticulous.com/sndatarkar/badges
-
-Observed:
-
-1. The initial screen exposed a host name, badge count, and three illustrated badge buttons, with a large unused area.
-2. Criteria and earned dates required opening each badge separately; comparison was interrupted by dialogs.
-3. “Google Verified,” “LinkedIn Verified,” and “Reliable Host” appeared as peers without explaining their different evidentiary scope. The Google badge additionally displayed “BAS TEAM,” expanded to “BAS TEAM ENDORSEMENT,” without a definition.
-
-Response: a host summary, visible criteria and dates, consistency versus account-verification categories, optional limitations, and profile/discovery links. The undefined endorsement label is preserved in contextual details without inventing what it certifies.
-
-Verified records:
-
-| Badge | Published criteria | Earned |
-| --- | --- | --- |
-| Reliable Host | 25+ completed bookings and no host cancellations in the last 90 days. | 11 December 2026 |
-| Google Verified | Signed up using valid Gmail id. | 31 October 2026 |
-| LinkedIn Verified | This host has verified ownership of their LinkedIn account. | 4 November 2026 |
-
-## Brand inventory
-
-Observed: burgundy wordmark and controls, pink accents, Poppins, rounded cards, warm neutral surfaces. The redesign retains the actual wordmark and font, adds restrained italic serif emphasis, and replaces duplicated thumbnails with original topic illustrations.
-
-## Assumptions to validate
-
-- Editorial category labels match how visitors think about their needs.
-- Saving a shortlist is useful before committing to a paid session.
-- Explicit badge scope increases understanding without creating unnecessary hesitation.
-
-No claims of improved conversion or measured trust are made. A useful next study would ask a guest to find a free technical session, compare two paid services, and explain Reliable Host in their own words.
+This is a summary for comparison. The complete terms, including adjustments, effective date and notice periods, remain in the official schedule. Faster comparison is a design hypothesis. No user study was conducted.
