@@ -257,7 +257,7 @@
   margin: 54px auto;
   background: linear-gradient(112deg, #f9e1e5 0%, #fdf6f2 53%, #faf0ec);
   border-radius: 26px;
-  scroll-margin-top: 80px;
+  scroll-margin-top: 20px;
 }
 .release h2,
 .help-title h2 {
@@ -354,28 +354,12 @@ details[open] details:not([open]) > summary svg {
 .fee-body {
   padding-bottom: 80px;
 }
-.fee-toc {
-  display: flex;
-  position: sticky;
-  top: 0;
-  z-index: 4;
-  background: #fff;
-  justify-content: center;
-  margin: 0;
-  gap: 36px;
-  border-bottom: 1px solid var(--border);
-  font-size: 0.88rem;
-}
-.fee-toc > a {
-  padding: 19px 0;
-}
-.fee-toc a:hover,
 .guide-rows summary:hover {
   color: var(--wine);
 }
 .host-help,
 .guide-rows details {
-  scroll-margin-top: 80px;
+  scroll-margin-top: 20px;
 }
 .help-title {
   padding-top: 18px;
@@ -420,9 +404,6 @@ details[open] details:not([open]) > summary svg {
 .guide-rows .schedule summary {
   display: flex;
 }
-.guide-rows .schedule details {
-  scroll-margin-top: 80px;
-}
 .guide-rows .schedule > a {
   margin-top: 16px;
 }
@@ -449,9 +430,6 @@ details[open] details:not([open]) > summary svg {
   }
 }
 @media (max-width: 680px) {
-  .fee-toc {
-    display: none;
-  }
   .fee-body {
     padding-bottom: 44px;
   }

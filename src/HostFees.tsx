@@ -65,11 +65,6 @@ export function HostFees() {
       </section>
 
       <div className="wrap fee-body">
-        <nav className="fee-toc" aria-label="Host fees">
-          <a href="#plans">Choose a plan</a>
-          <a href="#payout-timing">Payout timing</a>
-          <a href="#host-guide">Host guide</a>
-        </nav>
         <Timeline />
         <section className="host-help" id="host-guide">
           <div className="help-title">
