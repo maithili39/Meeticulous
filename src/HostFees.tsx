@@ -1,7 +1,7 @@
 import { useEffect } from "react";
-import { Plus } from "lucide-react";
+import { BookOpen, Plus } from "lucide-react";
 import { live } from "./shared";
-import { PayoutCalculator, Tooltip } from "./Payout";
+import { PayoutCalculator, Setup, Tooltip } from "./Payout";
 import "./host.css";
 import schedule from "./schedule.json";
 
@@ -30,6 +30,11 @@ export function HostFees({
   useEffect(() => {
     function revealSection() {
       const target = document.getElementById(location.hash.slice(1));
+      if (target?.id === "host-guide") {
+        target.focus({ preventScroll: true });
+        target.scrollIntoView({ block: "start" });
+        return;
+      }
       if (!(target instanceof HTMLDetailsElement)) return;
       const schedule = target.parentElement?.closest("details");
       if (schedule) schedule.open = true;
@@ -59,16 +64,28 @@ export function HostFees({
             <h1 aria-label="See what you keep.">
               <span className="initial">S</span>ee what you keep.
             </h1>
-            <p>Compare Starter and Pro using your price and monthly sales.</p>
+            <p>
+              Compare Starter and Pro using your price and monthly sales.{" "}
+              <a className="guide-shortcut" href="#host-guide">
+                <BookOpen size={16} aria-hidden="true" /> Host guide
+              </a>
+            </p>
           </div>
           <PayoutCalculator price={price} hostView onCheckout={onCheckout} />
         </div>
       </section>
 
       <div className="wrap fee-body">
-        <section className="host-help" id="host-guide">
+        <section
+          className="host-help"
+          id="host-guide"
+          tabIndex={-1}
+          aria-labelledby="guide-heading"
+        >
           <div className="help-title">
-            <h2>Host guide</h2>
+            <h2 id="guide-heading">Host guide</h2>
+            <h3 id="setup">Set up payments</h3>
+            <Setup />
           </div>
           <div className="guide-rows">
             <details id="statement">

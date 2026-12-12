@@ -98,8 +98,8 @@ export function Setup() {
   return (
     <ul className="setup-list" aria-label="Set up paid bookings">
       {[
-        "Add your PAN before your first paid booking",
-        "Complete KYC to activate payouts",
+        "Add PAN before your first paid booking",
+        "Complete KYC for payouts",
         "Link your bank account",
       ].map((step) => (
         <li key={step}>
@@ -124,27 +124,30 @@ export function PayoutBreakdown({
   return (
     <div className="waterfall">
       <Line name="Guest pays" value={money(result.total, true)} strong />
-      <Line
-        name={result.platform ? "Guest fee (incl. GST)" : "Guest fee"}
-        value={money(result.platform, true)}
-      />
-      <Line name="Your listed price" value={money(result.price, true)} />
-      <Line
-        name={product ? "All-in commission" : "Commission"}
-        value={deduction(result.commission)}
-      />
-      {!product && (
-        <>
-          <Line
-            name="Payment processing (~2%)"
-            value={deduction(result.gateway)}
-          />
-          <Line name="TDS" value={deduction(result.tds)} />
-          <Line name="TCS" value={deduction(result.tcs)} />
-        </>
+      {result.platform > 0 && (
+        <small>Includes {money(result.platform)} guest fee with GST</small>
+      )}
+      <Line name="Listed price" value={money(result.price, true)} />
+      {product ? (
+        <Line name="All-in commission" value={deduction(result.commission)} />
+      ) : (
+        result.price > 0 && (
+          <details className="charge-detail">
+            <summary>
+              <span>
+                Deductions <Plus size={14} />
+              </span>
+              {deduction(result.price - result.payout)}
+            </summary>
+            <Line name="Commission" value={deduction(result.commission)} />
+            <Line name="Processing (~2%)" value={deduction(result.gateway)} />
+            <Line name="TDS" value={deduction(result.tds)} />
+            <Line name="TCS" value={deduction(result.tcs)} />
+          </details>
+        )
       )}
       <Line
-        name="You receive per booking"
+        name={product ? "You keep per sale" : "You keep per session"}
         value={money(result.payout, true)}
         strong
       />
@@ -183,9 +186,7 @@ export function PlanCard({
         </p>
       )}
       {recommended && savings !== undefined && (
-        <p className="plan-saving">
-          {pro ? "Pro" : "Starter"} is cheaper by {money(savings, true)}/month
-        </p>
+        <p className="plan-saving">Save {money(savings, true)}/month</p>
       )}
       <button
         className="plan-button"
@@ -320,26 +321,27 @@ export function PayoutCalculator({
       {!hostView && billing}
       {!product && (
         <>
-          <label className="check-option">
-            <input
-              type="checkbox"
-              checked={pan}
-              onChange={(e) => setPan(e.target.checked)}
-            />{" "}
-            PAN on file
-          </label>
-          <label className="check-option">
-            <input
-              type="checkbox"
-              checked={gst}
-              onChange={(e) => setGst(e.target.checked)}
-            />{" "}
-            GST registered (+0.5% TCS)
-          </label>
-          <div className="term-row">
-            <Tooltip term="TDS" />
-            <Tooltip term="TCS" />
-          </div>
+          <details className="tax-options">
+            <summary>
+              Tax settings <Plus size={16} />
+            </summary>
+            <label className="check-option">
+              <input
+                type="checkbox"
+                checked={pan}
+                onChange={(e) => setPan(e.target.checked)}
+              />{" "}
+              PAN on file
+            </label>
+            <label className="check-option">
+              <input
+                type="checkbox"
+                checked={gst}
+                onChange={(e) => setGst(e.target.checked)}
+              />{" "}
+              GST registered (+0.5% TCS)
+            </label>
+          </details>
         </>
       )}
       {!product && !pan && (

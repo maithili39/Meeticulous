@@ -208,18 +208,18 @@
 .sheet-receipt .line span:last-child {
   margin-left: auto;
 }
-.sheet-receipt .line:nth-child(2) {
+.sheet-receipt .waterfall > small {
   border-bottom: 1px dashed #cbb7ae;
   margin-bottom: 7px;
   padding-bottom: 12px;
 }
-.sheet-receipt .line:last-child {
+.sheet-receipt .waterfall > .line:last-child {
   border-top: 1px solid #b79393;
   margin-top: 8px;
   padding-top: 14px;
   font-size: 0.9rem;
 }
-.sheet-receipt .line:last-child span:last-child {
+.sheet-receipt .waterfall > .line:last-child span:last-child {
   color: var(--wine);
   font: 700 1.5rem Bricolage;
 }
@@ -332,4 +332,63 @@
   .sheet-receipt .line {
     padding-block: 4px;
   }
+}
+.guide-shortcut {
+  display: inline-flex;
+  vertical-align: middle;
+  align-items: center;
+  gap: 6px;
+  color: var(--wine);
+  font-weight: 600;
+  margin-left: 10px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 900px) {
+  .guide-shortcut {
+    display: flex;
+    width: fit-content;
+    min-height: 40px;
+    margin: 4px 0 0;
+  }
+}
+
+.tax-options,
+.charge-detail {
+  border: 0;
+}
+.tax-options summary,
+.charge-detail summary {
+  min-height: 44px;
+  color: var(--wine);
+  padding: 8px 0;
+}
+.tax-options summary {
+  justify-content: flex-start;
+}
+.tax-options[open] {
+  padding-bottom: 6px;
+}
+.charge-detail summary {
+  font-size: 0.85rem;
+  flex-wrap: wrap;
+}
+.charge-detail summary span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.charge-detail[open] {
+  padding-bottom: 6px;
+}
+.sheet-receipt .waterfall > small {
+  font-size: 0.75rem;
+}
+.sheet-receipt .waterfall > .line {
+  padding-block: 9px;
+}
+.sheet-receipt .waterfall > .line:last-child {
+  padding-top: 16px;
 }

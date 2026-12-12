@@ -17,7 +17,7 @@ import {
   Wifi,
 } from "lucide-react";
 import { live, Questions, Line, money } from "./shared";
-import { Setup, Timeline } from "./Payout";
+import { Timeline } from "./Payout";
 import { Testimonial } from "./Testimonials";
 import { quote, parsePrice } from "./fees.mjs";
 
@@ -190,10 +190,6 @@ export function Payments() {
                   " without a payment method."
                 : "Guests pay upfront and get a receipt when payment is confirmed."}
             </p>
-            <details className="setup-help">
-              <summary>Set up payments</summary>
-              <Setup />
-            </details>
             <small className="security">
               <ShieldCheck size={17} />
               Demo only · No money will be charged

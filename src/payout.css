@@ -395,7 +395,12 @@ details[open] details:not([open]) > summary svg {
 .guide-rows details > a {
   margin-bottom: 18px;
 }
-.guide-rows .setup-list {
+.help-title h3 {
+  margin: 26px 0 14px;
+  font-size: 1.25rem;
+  color: var(--wine);
+}
+.help-title .setup-list {
   display: grid;
   justify-content: start;
   margin: 0 0 24px;
@@ -490,27 +495,8 @@ details[open] details:not([open]) > summary svg {
 .fee-body {
   padding-top: clamp(32px, 5vw, 78px);
 }
-.setup-help {
-  margin: 14px 0 20px;
-  max-width: 440px;
-  border-color: #cdadb5;
-}
-.setup-help summary {
-  justify-content: flex-start;
-  color: var(--wine);
-  padding: 12px 0;
-}
-.setup-help summary:after {
-  content: "+";
-}
-.setup-help[open] summary:after {
-  content: "−";
-}
-.setup-help .setup-list {
-  align-items: flex-start;
-  flex-direction: column;
-  gap: 12px;
-  margin: 8px 0 20px;
+.copy .security {
+  margin-top: 20px;
 }
 .receipt-end {
   display: flex;
@@ -523,15 +509,4 @@ details[open] details:not([open]) > summary svg {
 }
 .booking .edit {
   line-height: 1.25;
-}
-@media (max-width: 935px) {
-  .setup-help {
-    margin-inline: auto;
-  }
-  .setup-help summary {
-    justify-content: center;
-  }
-  .setup-help li {
-    text-align: left;
-  }
 }
