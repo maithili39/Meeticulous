@@ -1,5 +1,5 @@
 import { BookingEditor, defaultBooking, services, slot } from "./Booking";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import {
   CreditCard,
   Wallet,
@@ -148,6 +148,9 @@ export function Payments() {
     edit(true);
     dialog.current?.showModal();
   }
+  useEffect(() => {
+    if (location.hash === "#booking") open();
+  }, []);
   function close() {
     dialog.current?.close();
     edit(false);
@@ -199,7 +202,15 @@ export function Payments() {
             <dialog
               ref={dialog}
               aria-labelledby="booking-title"
-              onClose={() => edit(false)}
+              onClose={() => {
+                edit(false);
+                if (location.hash === "#booking")
+                  history.replaceState(
+                    null,
+                    "",
+                    location.pathname + location.search,
+                  );
+              }}
             >
               {editing && (
                 <BookingEditor

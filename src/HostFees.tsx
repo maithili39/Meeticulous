@@ -165,6 +165,9 @@ export function HostFees() {
             <p>Enter your price to compare payouts on Starter and Pro.</p>
           </div>
           <Calculator />
+          <a className="fee-link" href={payments + "#booking"}>
+            Preview a host booking page →
+          </a>
           <div className="notice">
             <Info size={18} />
             <span>

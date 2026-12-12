@@ -1,5 +1,5 @@
 import { createRoot } from "react-dom/client";
-import { Header, Footer, fees, payments } from "./shared";
+import { Header, fees, payments } from "./shared";
 import { Payments, Checkout } from "./Payments";
 import { HostFees } from "./HostFees";
 import "./styles.css";
@@ -59,4 +59,5 @@ createRoot(document.getElementById("root")!).render(
   </>,
 );
 import "./responsive.css";
-import './booking.css'
+import "./booking.css";
+import { Footer } from "./Footer";

@@ -253,3 +253,132 @@ body:has(dialog[open]) {
   bottom: -10px;
   height: 10px;
 }
+.host-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--wine);
+}
+.editor h2 {
+  font-size: clamp(2rem, 5vw, 3.7rem);
+  color: var(--wine);
+  margin: 8px 0 22px;
+  outline: none;
+}
+.journey {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+.journey li {
+  padding-inline: 18px;
+}
+.journey li + li {
+  border-left: 1px solid #c3adb1;
+}
+.journey [aria-current] {
+  color: var(--wine);
+  font-weight: 600;
+}
+.journey button:hover {
+  text-decoration: underline;
+}
+.month {
+  border: 1px solid #dec9ce;
+  padding: 14px;
+  border-radius: 14px;
+  align-self: start;
+  background: #ffffff66;
+}
+.dates {
+  margin: 0;
+}
+.slot-date {
+  background: var(--wine);
+  color: white;
+  padding: 12px;
+  border-radius: 12px;
+}
+.booking-grid .times {
+  grid-template-columns: 1fr;
+  margin: 0;
+}
+.times button,
+.back-step {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.back-step {
+  color: var(--wine);
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 0.88rem;
+  min-height: 44px;
+}
+.demo-note {
+  text-align: center;
+  margin-top: 20px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open],
+  .booking-grid > div {
+    animation: arrive 0.28s ease-out;
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: translateY(9px);
+    }
+  }
+  .option,
+  .times button,
+  .dates button {
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+}
+@media (max-width: 935px) {
+  .booking-grid {
+    grid-template-columns: minmax(256px, 1fr) 1fr;
+  }
+}
+@media (max-width: 720px) {
+  .editor {
+    padding: 28px 17px;
+  }
+  .booking-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .durations {
+    display: flex;
+    gap: 5px;
+  }
+  .durations button {
+    padding: 6px;
+    font-size: 0.77rem;
+    justify-content: center;
+    text-align: center;
+    margin: 0;
+  }
+  .journey {
+    font-size: 0.76rem;
+  }
+  .journey li {
+    padding-inline: 8px;
+  }
+  .booking-grid .times {
+    grid-template-columns: 1fr 1fr;
+  }
+  .host-name {
+    font-size: 0.76rem;
+  }
+  .editor h2 {
+    margin-top: 16px;
+  }
+}

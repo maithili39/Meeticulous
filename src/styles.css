@@ -124,8 +124,6 @@ nav,
 .brands,
 .highlight,
 summary,
-.legal,
-.socials,
 .notice,
 .field,
 .presets,
@@ -151,8 +149,7 @@ nav {
   color: #413c43;
   font-size: 0.89rem;
 }
-nav button,
-.legal a {
+nav button {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -584,41 +581,4 @@ p a,
   color: var(--wine);
   text-decoration: underline;
   text-underline-offset: 4px;
-}
-footer {
-  background: var(--wine);
-  color: white;
-}
-.footer-main {
-  padding: 48px 0;
-  display: grid;
-  grid-template-columns: 2fr repeat(3, 1fr);
-  gap: 22px;
-}
-footer .logo img {
-  filter: brightness(0) invert(1);
-}
-footer h3 {
-  font-size: 1.13rem;
-  margin-bottom: 12px;
-  color: #ffced8;
-}
-footer a {
-  display: block;
-  font-size: 0.89rem;
-  padding: 5px 0;
-}
-footer a:hover {
-  text-decoration: underline;
-}
-.socials {
-  margin-top: 12px;
-  gap: 18px;
-}
-.legal {
-  border-top: 1px solid #fff3;
-  justify-content: space-between;
-  padding: 16px 0;
-  flex-wrap: wrap;
-  font-size: 0.8rem;
 }

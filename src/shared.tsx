@@ -1,17 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import {
-  ChevronDown,
-  Menu,
-  X,
-  Search,
-  Plus,
-  ArrowUp,
-  Instagram,
-  Linkedin,
-  Mail,
-  Facebook,
-  Check,
-} from "lucide-react";
+import { ChevronDown, Menu, X, Search, Plus, Check } from "lucide-react";
 
 export const live = "https://meeticulous.com";
 export const payments = "/features/payments";
@@ -154,54 +142,6 @@ export function Header() {
         </a>
       </div>
     </header>
-  );
-}
-
-export function Footer() {
-  return (
-    <footer>
-      <div className="wrap footer-main">
-        <div>
-          <Logo />
-          <div className="socials">
-            {[
-              ["Instagram", "https://instagram.com/sndatarkar", Instagram],
-              ["LinkedIn", "https://linkedin.com/in/sndatarkar", Linkedin],
-              ["Facebook", "https://facebook.com/sndatarkar", Facebook],
-              ["Email", "mailto:team@meeticulous.com", Mail],
-            ].map(([name, url, Icon]: any) => (
-              <a href={url} key={name} aria-label={name}>
-                <Icon size={18} />
-              </a>
-            ))}
-          </div>
-        </div>
-        <div>
-          <h3>Product</h3>
-          <a href={payments}>Payments</a>
-          <a href={fees}>Host fees</a>
-          <a href={live + "/pricing"}>Pricing</a>
-        </div>
-        <div>
-          <h3>Resources</h3>
-          <a href={live + "/help"}>Help center</a>
-          <a href={live + "/contact"}>Contact</a>
-          <a href="/design-system">Design guide</a>
-        </div>
-        <div>
-          <h3>Legal</h3>
-          <a href={live + "/host-agreement"}>Host agreement</a>
-          <a href={live + "/refund"}>Refund policy</a>
-          <a href={live + "/privacy"}>Privacy</a>
-        </div>
-      </div>
-      <div className="wrap legal">
-        <span>© 2026 Meeticulous · Independent design concept</span>
-        <a href="#top">
-          Back to top <ArrowUp size={16} />
-        </a>
-      </div>
-    </footer>
   );
 }
 

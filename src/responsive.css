@@ -269,12 +269,7 @@ input[type="checkbox"] {
     border-bottom: 1px solid var(--border);
     border-right: 0;
   }
-  .footer-main {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .footer-main > div:first-child {
-    grid-column: 1/-1;
-  }
+
   .brands {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -393,10 +388,7 @@ input[type="checkbox"] {
   article {
     padding: 24px;
   }
-  .footer-main {
-    grid-template-columns: 1fr 1fr;
-    padding: 34px 0;
-  }
+
   .fee-hero {
     padding: 30px 0;
   }

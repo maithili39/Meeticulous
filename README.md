@@ -33,7 +33,7 @@ A React, TypeScript and Vite redesign for hosts in India. Try the ₹1,500 check
 | Line | Standard charge, emphasised total or guest payment |
 | Questions | Independent open and closed answers |
 | Header | Desktop dropdowns, mobile menu, outside click and Escape |
-| Footer | Shared product, support and legal links |
+| Footer | Scrolling feature strip, responsive link groups, animated wordmark, reduced-motion mode |
 
 ## Development
 
@@ -43,4 +43,6 @@ The checkout simulates a payment locally. No credentials or transaction details 
 
 Brand assets belong to their respective owners. The logo and demo scenario come from Meeticulous. UPI, RuPay and Paytm marks come from Wikimedia Commons. Google Pay, Visa and Mastercard use the Iconify Logos collection. Bricolage Grotesque and Poppins licenses are in public/assets.
 
-The BookingEditor component opens from Try a booking or Edit. Sample services, January 2027 dates and IST times demonstrate fee changes. [Booking preview](docs/screenshots/booking-1280.jpg).
+The BookingEditor component opens from Try a booking or Edit. Sample services, January 2027 dates and IST times demonstrate fee changes. [Service selection](docs/screenshots/booking-1280.jpg) · [Time selection](docs/screenshots/time-1280.jpg) · [Footer](docs/screenshots/footer-1280.jpg).
+
+The footer uses the inverse logo and four mascot illustrations from https://meeticulous.com/host-fees for this design exercise.
