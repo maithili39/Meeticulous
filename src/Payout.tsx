@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Banknote, Clock, Landmark } from "lucide-react";
+import { Banknote, Clock, Landmark, CheckCircle2, Plus } from "lucide-react";
 import { Line, money } from "./shared";
 import { parsePrice, quote } from "./fees.mjs";
 import "./payout.css";
@@ -25,71 +25,71 @@ export function Tooltip({ term }: { term: keyof typeof definitions }) {
 
 export function Timeline() {
   return (
-    <section id="payout-timing" className="decision-section">
-      <h2>When you get paid</h2>
-      <p>
-        Release is typically about{" "}
-        <strong>24 hours after the session ends</strong>.
-      </p>
-      <ol className="payout-timeline">
-        <li>
-          <Banknote />
-          <div>
+    <section id="payout-timing" className="release">
+      <div className="release-intro">
+        <h2>When you get paid</h2>
+        <p>
+          Usually <strong>24 hours</strong> after your session ends.
+        </p>
+      </div>
+      <div>
+        <ol
+          className="release-path"
+          aria-label="Example payout in Indian Standard Time"
+        >
+          <li>
+            <span>
+              <Banknote />
+            </span>
             <strong>Guest pays</strong>
-            <p>Example · 15 Jan, 10 am IST. Payment confirms the booking.</p>
+            <small>15 Jan · 10 am</small>
+          </li>
+          <li>
+            <span>
+              <Clock />
+            </span>
+            <strong>Session ends</strong>
+            <small>16 Jan · 5 pm</small>
+          </li>
+          <li>
+            <span>
+              <Landmark />
+            </span>
+            <strong>Payout released</strong>
+            <small>17 Jan · ~5 pm</small>
+          </li>
+        </ol>
+        <details className="release-info">
+          <summary>
+            How the hold works <Plus size={16} />
+          </summary>
+          <p>
+            Payment is held from booking until release. Incomplete verification
+            or a dispute can delay it. Example times are in IST.
+          </p>
+          <div className="term-row">
+            <Tooltip term="Razorpay Route" />
+            <Tooltip term="Linked Account" />
           </div>
-        </li>
-        <li>
-          <Clock />
-          <div>
-            <strong>Transfer is held</strong>
-            <p>Your session ends on 16 Jan at 5 pm IST.</p>
-          </div>
-        </li>
-        <li>
-          <Landmark />
-          <div>
-            <strong>Payout is released</strong>
-            <p>
-              Around 17 Jan, 5 pm IST, if verification is complete and there are
-              no disputes.
-            </p>
-          </div>
-        </li>
-      </ol>
-      <div className="term-row">
-        <Tooltip term="Razorpay Route" />
-        <Tooltip term="Linked Account" />
+        </details>
       </div>
     </section>
   );
 }
-
 export function Setup() {
   return (
-    <section className="decision-section setup">
-      <h2>Set up paid bookings</h2>
-      <ol className="payout-timeline">
-        <li>
-          <div>
-            <strong>Add your PAN</strong>
-            <p>Do this before your first paid booking.</p>
-          </div>
+    <ul className="setup-list" aria-label="Set up paid bookings">
+      {[
+        "Add your PAN before your first paid booking",
+        "Complete KYC to activate payouts",
+        "Link your bank account",
+      ].map((step) => (
+        <li key={step}>
+          <CheckCircle2 size={18} />
+          {step}
         </li>
-        <li>
-          <div>
-            <strong>Complete KYC</strong>
-            <p>Verify your identity to activate payouts.</p>
-          </div>
-        </li>
-        <li>
-          <div>
-            <strong>Add bank details</strong>
-            <p>Connect the account that will receive your payouts.</p>
-          </div>
-        </li>
-      </ol>
-    </section>
+      ))}
+    </ul>
   );
 }
 

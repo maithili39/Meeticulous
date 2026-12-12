@@ -1,17 +1,10 @@
-import { ArrowDownRight } from "lucide-react";
+import { useEffect } from "react";
+import { Plus, ArrowUpRight } from "lucide-react";
 import { live, payments } from "./shared";
 import { PayoutCalculator, Setup, Timeline, Tooltip } from "./Payout";
 import "./host.css";
 import schedule from "./schedule.json";
 
-const sections = [
-  ["plans", "Plans and calculator"],
-  ["statement", "Payout statements"],
-  ["taxes", "Taxes"],
-  ["payout-timing", "Payout timing"],
-  ["cancellations", "Cancellations"],
-  ["terms", "Full schedule"],
-];
 const refunds = [
   [
     "Host cancels or misses the appointment",
@@ -30,6 +23,19 @@ const refunds = [
   ],
 ];
 export function HostFees() {
+  useEffect(() => {
+    function revealSection() {
+      const target = document.getElementById(location.hash.slice(1));
+      if (!(target instanceof HTMLDetailsElement)) return;
+      const schedule = target.parentElement?.closest("details");
+      if (schedule) schedule.open = true;
+      target.open = true;
+      target.scrollIntoView({ block: "start" });
+    }
+    revealSection();
+    window.addEventListener("hashchange", revealSection);
+    return () => window.removeEventListener("hashchange", revealSection);
+  }, []);
   const price = new URLSearchParams(location.search).get("price") ?? "1000";
   return (
     <main id="content">
@@ -57,123 +63,101 @@ export function HostFees() {
           <PayoutCalculator price={price} hostView />
         </div>
       </section>
-      <div className="wrap fee-body">
-        <aside aria-label="On this page">
-          <nav className="fee-toc">
-            <strong>On this page</strong>
-            {sections.map(([id, label]) => (
-              <a key={id} href={"#" + id}>
-                {label}
-              </a>
-            ))}
-          </nav>
-        </aside>
-        <div className="fee-content">
-          <h2>I want to…</h2>
-          <div className="fee-entry">
-            {[
-              ["plans", "Choose a plan"],
-              ["statement", "Read my statement"],
-              ["taxes", "Check taxes"],
-            ].map(([id, label]) => (
-              <a key={id} href={"#" + id}>
-                {label}
-                <ArrowDownRight size={16} />
-              </a>
-            ))}
-          </div>
 
-          <a className="preview-host" href={payments + "#booking"}>
-            Preview a host booking page →
-          </a>
-          <Timeline />
-          <Setup />
-          <section id="statement" className="decision-section">
-            <h2>Read your payout statement</h2>
-            <p>
-              Open a paid booking in your dashboard to see the listed price and
-              each deduction. Use the calculator above to estimate those lines.
-              Raise statement queries within 30 days.
-            </p>
-            <a
-              href="#schedule-6"
-              onClick={() => {
-                const section =
-                  document.querySelector<HTMLDetailsElement>("#schedule-6");
-                if (section) section.open = true;
-              }}
-            >
-              Read section 6 on statements and invoices
+      <div className="wrap fee-body">
+        <nav className="fee-toc" aria-label="Host fees">
+          <a href="#plans">Choose a plan</a>
+          <a href="#payout-timing">Payout timing</a>
+          <a href="#host-guide">Host guide</a>
+        </nav>
+        <Timeline />
+        <section className="host-help" id="host-guide">
+          <div className="help-title">
+            <h2>Host guide</h2>
+            <a href={payments + "#booking"}>
+              Preview a host booking page <ArrowUpRight size={16} />
             </a>
-          </section>
-          <section id="taxes" className="decision-section">
-            <h2>Check taxes</h2>
-            <p>
-              PAN and GST registration affect your appointment payout. On
-              digital products, the all-in commission covers processing and
-              withholding.
-            </p>
-            <div className="term-row">
-              <Tooltip term="TDS" />
-              <Tooltip term="TCS" />
-            </div>
-            <a
-              href="#schedule-3"
-              onClick={() => {
-                const section =
-                  document.querySelector<HTMLDetailsElement>("#schedule-3");
-                if (section) section.open = true;
-              }}
-            >
-              Read section 3 on tax withholding
-            </a>
-          </section>
-          <section id="cancellations" className="decision-section">
-            <h2>Cancellations and refunds</h2>
-            <table className="refund-table">
-              <thead>
-                <tr>
-                  <th scope="col">Who cancels</th>
-                  <th scope="col">Guest gets</th>
-                  <th scope="col">Host gets</th>
-                </tr>
-              </thead>
-              <tbody>
-                {refunds.map(([scenario, guest, host]) => (
-                  <tr key={scenario}>
-                    <th scope="row">{scenario}</th>
-                    <td>{guest}</td>
-                    <td>{host}</td>
+          </div>
+          <div className="guide-rows">
+            <details id="setup">
+              <summary>
+                Set up paid bookings <Plus />
+              </summary>
+              <Setup />
+            </details>
+            <details id="statement">
+              <summary>
+                Read my statement <Plus />
+              </summary>
+              <p>
+                Open a paid booking in your dashboard to check deductions. Raise
+                questions within 30 days.
+              </p>
+              <a href="#schedule-6">Statements and invoices · §6</a>
+            </details>
+            <details id="taxes">
+              <summary>
+                Check taxes <Plus />
+              </summary>
+              <p>
+                Appointment TDS is 0.1% with PAN and 5% without. GST-registered
+                hosts also pay 0.5% TCS. Digital product fees include both.
+              </p>
+              <div className="term-row">
+                <Tooltip term="TDS" />
+                <Tooltip term="TCS" />
+              </div>
+              <a href="#schedule-3">Read section 3 on tax withholding</a>
+            </details>
+            <details id="cancellations">
+              <summary>
+                Cancellations and refunds <Plus />
+              </summary>
+              <table className="refund-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Who cancels</th>
+                    <th scope="col">Guest gets</th>
+                    <th scope="col">Host gets</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-            <a href={live + "/refund"}>Refund and cancellation policy ↗</a>
-          </section>
-          <section id="terms" className="decision-section schedule">
-            <h2>Full fee schedule</h2>
-            <small>Updated 8 December 2026</small>
-            <p>
-              Effective on acceptance during host onboarding. The schedule forms
-              part of the{" "}
-              <a href={live + "/host-agreement"}>Host Services Agreement</a>.
-            </p>
-            {schedule.map(({ title, body }, i) => (
-              <details
-                key={title}
-                id={"schedule-" + (i + 1)}
-                open={location.hash === "#schedule-" + (i + 1) || undefined}
-              >
-                <summary>{title}</summary>
-                <div
-                  className="legal-copy"
-                  dangerouslySetInnerHTML={{ __html: body }}
-                />
-              </details>
-            ))}
-            <a href={live + "/host-fees"}>Read the source schedule ↗</a>
-          </section>
-        </div>
+                </thead>
+                <tbody>
+                  {refunds.map(([scenario, guest, host]) => (
+                    <tr key={scenario}>
+                      <th scope="row">{scenario}</th>
+                      <td>{guest}</td>
+                      <td>{host}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <a href={live + "/refund"}>Refund and cancellation policy ↗</a>
+            </details>
+            <details id="terms" className="schedule">
+              <summary>
+                Full fee schedule <Plus />
+              </summary>
+              <small>Updated 8 December 2026</small>
+              <p>
+                Effective on acceptance during host onboarding. Part of the{" "}
+                <a href={live + "/host-agreement"}>Host Services Agreement</a>.
+              </p>
+              {schedule.map(({ title, body }, i) => (
+                <details key={title} id={"schedule-" + (i + 1)}>
+                  <summary>
+                    {title}
+                    <Plus size={16} />
+                  </summary>
+                  <div
+                    className="legal-copy"
+                    dangerouslySetInnerHTML={{ __html: body }}
+                  />
+                </details>
+              ))}
+              <a href={live + "/host-fees"}>Read the source schedule ↗</a>
+            </details>
+          </div>
+        </section>
       </div>
     </main>
   );
