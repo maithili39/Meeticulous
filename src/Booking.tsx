@@ -1,14 +1,35 @@
 import { useState, useRef, useLayoutEffect } from "react";
 import { ArrowLeft, Check, Clock3, ReceiptText, X } from "lucide-react";
-import { fees, Line, money } from "./shared";
+import { Line, money } from "./shared";
 import { quote } from "./fees.mjs";
 
-export const services = [
+const services = [
   { title: "Discovery call", duration: 30, price: 150000 },
   { title: "Quick question", duration: 10, price: 25000 },
   { title: "Strategy session", duration: 60, price: 250000 },
 ];
-const times = ["10:00 am", "11:30 am", "2:00 pm", "4:30 pm"];
+export function bookingServices(price?: number) {
+  if (
+    price === undefined ||
+    services.some((service) => service.price === price)
+  )
+    return services;
+  return [{ title: "Your appointment", duration: 30, price }, ...services];
+}
+const starts = [600, 690, 840, 990];
+const times = starts.map((minutes) =>
+  new Date(2027, 0, 1, 0, minutes)
+    .toLocaleTimeString("en-IN", {
+      hour: "numeric",
+      minute: "2-digit",
+      hour12: true,
+    })
+    .toLowerCase()
+    .replace(/\s+/g, " "),
+);
+export function sessionEnd({ date, time }: Booking, duration: number) {
+  return new Date(2027, 0, date, 0, starts[time] + duration);
+}
 export const defaultBooking = { service: 0, date: 16, time: 3 };
 export type Booking = typeof defaultBooking;
 export function slot({ date, time }: Booking) {
@@ -24,10 +45,12 @@ export function slot({ date, time }: Booking) {
 }
 export function BookingEditor({
   booking,
+  options,
   apply,
   close,
 }: {
   booking: Booking;
+  options: typeof services;
   apply: (next: Booking) => void;
   close: () => void;
 }) {
@@ -40,7 +63,7 @@ export function BookingEditor({
     title.current?.focus({ preventScroll: true });
     title.current?.closest("dialog")?.scrollTo(0, 0);
   }, [timeStep]);
-  const selected = services[draft.service];
+  const selected = options[draft.service];
   const summary = quote(selected.price);
   return (
     <div className="editor">
@@ -52,9 +75,7 @@ export function BookingEditor({
         {timeStep ? "Choose a time" : "Select a service"}
       </h2>
       <ol className="journey">
-        <li aria-current={!timeStep ? "step" : undefined}>
-          <button onClick={() => showTimes(false)}>1. Service</button>
-        </li>
+        <li aria-current={!timeStep ? "step" : undefined}>1. Service</li>
         <li aria-current={timeStep ? "step" : undefined}>2. Date &amp; time</li>
         <li>3. Checkout</li>
       </ol>
@@ -115,7 +136,12 @@ export function BookingEditor({
                       onClick={() => {
                         filterBy(i);
                         if (i && (selected.duration <= 30 ? 1 : 2) !== i)
-                          set({ ...draft, service: i === 1 ? 0 : 2 });
+                          set({
+                            ...draft,
+                            service: options.findIndex(
+                              (s) => (s.duration <= 30 ? 1 : 2) === i,
+                            ),
+                          });
                       }}
                     >
                       {name}
@@ -126,7 +152,7 @@ export function BookingEditor({
             </div>
             <div key="sessions">
               <h3>Available services</h3>
-              {services.map(
+              {options.map(
                 (s, i) =>
                   (!filter || filter === (s.duration <= 30 ? 1 : 2)) && (
                     <button
@@ -174,12 +200,6 @@ export function BookingEditor({
           >
             {timeStep ? "Continue to checkout" : "Choose a time"}
           </button>
-          <a
-            className="fee-link"
-            href={fees + "?price=" + selected.price / 100}
-          >
-            Compare host payouts
-          </a>
         </div>
       </div>
       <small className="demo-note">Demo only · No live slots or payments</small>

@@ -7,12 +7,12 @@
   gap: clamp(16px, 4vw, 36px);
   min-height: 46px;
 }
-.redesign-nav a {
+.redesign-nav :is(a, span) {
   font-size: 0.86rem;
   padding: 11px 0;
   border-bottom: 2px solid transparent;
 }
-.redesign-nav a[aria-current="page"] {
+.redesign-nav [aria-current="page"] {
   color: var(--wine);
   font-weight: 600;
   border-color: var(--wine);
@@ -485,5 +485,53 @@ details[open] details:not([open]) > summary svg {
   }
   .guide-rows details {
     scroll-margin-top: 14px;
+  }
+}
+.fee-body {
+  padding-top: clamp(32px, 5vw, 78px);
+}
+.setup-help {
+  margin: 14px 0 20px;
+  max-width: 440px;
+  border-color: #cdadb5;
+}
+.setup-help summary {
+  justify-content: flex-start;
+  color: var(--wine);
+  padding: 12px 0;
+}
+.setup-help summary:after {
+  content: "+";
+}
+.setup-help[open] summary:after {
+  content: "−";
+}
+.setup-help .setup-list {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 12px;
+  margin: 8px 0 20px;
+}
+.receipt-end {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+  color: #16613c;
+  font-weight: 600;
+}
+.booking .edit {
+  line-height: 1.25;
+}
+@media (max-width: 935px) {
+  .setup-help {
+    margin-inline: auto;
+  }
+  .setup-help summary {
+    justify-content: center;
+  }
+  .setup-help li {
+    text-align: left;
   }
 }

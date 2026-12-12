@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Banknote, Clock, Landmark, CheckCircle2, Plus } from "lucide-react";
-import { Line, money } from "./shared";
+import { Line, money, payments } from "./shared";
 import { parsePrice, quote } from "./fees.mjs";
 import "./payout.css";
 
@@ -23,7 +23,25 @@ export function Tooltip({ term }: { term: keyof typeof definitions }) {
   );
 }
 
-export function Timeline() {
+import { defaultBooking, sessionEnd, type Booking } from "./Booking";
+export function Timeline({
+  booking = defaultBooking,
+  duration = 30,
+}: {
+  booking?: Booking;
+  duration?: number;
+}) {
+  const end = sessionEnd(booking, duration);
+  const release = new Date(end);
+  release.setDate(release.getDate() + 1);
+  const formatTime = (date: Date) =>
+    date.toLocaleString("en-IN", {
+      day: "numeric",
+      month: "short",
+      hour: "numeric",
+      minute: "2-digit",
+      hour12: true,
+    });
   return (
     <section id="payout-timing" className="release">
       <div className="release-intro">
@@ -42,21 +60,21 @@ export function Timeline() {
               <Banknote />
             </span>
             <strong>Guest pays</strong>
-            <small>15 Jan · 10 am</small>
+            <small>At checkout</small>
           </li>
           <li>
             <span>
               <Clock />
             </span>
             <strong>Session ends</strong>
-            <small>16 Jan · 5 pm</small>
+            <small>{formatTime(end)}</small>
           </li>
           <li>
             <span>
               <Landmark />
             </span>
             <strong>Payout released</strong>
-            <small>17 Jan · ~5 pm</small>
+            <small>{formatTime(release)}</small>
           </li>
         </ol>
         <details className="release-info">
@@ -93,6 +111,9 @@ export function Setup() {
   );
 }
 
+function deduction(paise: number) {
+  return (paise ? "−" : "") + money(paise, true);
+}
 export function PayoutBreakdown({
   result,
   product,
@@ -103,20 +124,23 @@ export function PayoutBreakdown({
   return (
     <div className="waterfall">
       <Line name="Guest pays" value={money(result.total, true)} strong />
-      <Line name="Included guest fee" value={money(result.platform, true)} />
+      <Line
+        name={result.platform ? "Guest fee (incl. GST)" : "Guest fee"}
+        value={money(result.platform, true)}
+      />
       <Line name="Your listed price" value={money(result.price, true)} />
       <Line
         name={product ? "All-in commission" : "Commission"}
-        value={"−" + money(result.commission, true)}
+        value={deduction(result.commission)}
       />
       {!product && (
         <>
           <Line
             name="Payment processing (~2%)"
-            value={"−" + money(result.gateway, true)}
+            value={deduction(result.gateway)}
           />
-          <Line name="TDS" value={"−" + money(result.tds, true)} />
-          <Line name="TCS" value={"−" + money(result.tcs, true)} />
+          <Line name="TDS" value={deduction(result.tds)} />
+          <Line name="TCS" value={deduction(result.tcs)} />
         </>
       )}
       <Line
@@ -155,7 +179,7 @@ export function PlanCard({
       <p>{product ? (pro ? "6%" : "12%") : pro ? "0%" : "9%"} commission</p>
       {net !== undefined && (
         <p>
-          <strong>{money(net, true)}</strong> kept per month after subscription
+          <strong>{money(net, true)}</strong> net / month
         </p>
       )}
       {recommended && savings !== undefined && (
@@ -178,19 +202,58 @@ export function PlanCard({
 export function PayoutCalculator({
   price: initial = "1000",
   hostView = false,
+  onCheckout,
 }: {
   price?: string;
   hostView?: boolean;
+  onCheckout?: (href: string) => void;
 }) {
-  const [priceInput, setPrice] = useState(initial);
-  const [volumeInput, setVolume] = useState("3");
-  const [product, setProduct] = useState(false);
-  const [pan, setPan] = useState(true);
-  const [gst, setGst] = useState(false);
-  const [annual, setAnnual] = useState(false);
-  const [selected, setSelected] = useState<number | null>(null);
+  const saved = hostView ? history.state?.estimate : undefined;
+  const [priceInput, setPrice] = useState<string>(saved?.priceInput ?? initial);
+  const [volumeInput, setVolume] = useState<string>(saved?.volumeInput ?? "3");
+  const [product, setProduct] = useState<boolean>(saved?.product ?? false);
+  const [pan, setPan] = useState<boolean>(saved?.pan ?? true);
+  const [gst, setGst] = useState<boolean>(saved?.gst ?? false);
+  const [annual, setAnnual] = useState<boolean>(saved?.annual ?? false);
+  const [selected, setSelected] = useState<number | null>(
+    saved?.selected ?? null,
+  );
   const price = parsePrice(priceInput);
   const volume = /^\d{1,4}$/.test(volumeInput) ? Number(volumeInput) : null;
+  const href =
+    price === null
+      ? payments
+      : payments + "?price=" + price / 100 + (product ? "&type=product" : "");
+  useEffect(() => {
+    if (!hostView) return;
+    history.replaceState(
+      {
+        ...history.state,
+        estimate: {
+          priceInput,
+          volumeInput,
+          product,
+          pan,
+          gst,
+          annual,
+          selected,
+        },
+      },
+      "",
+    );
+    onCheckout?.(href);
+  }, [
+    hostView,
+    priceInput,
+    volumeInput,
+    product,
+    pan,
+    gst,
+    annual,
+    selected,
+    href,
+    onCheckout,
+  ]);
   const plans =
     price === null
       ? null
@@ -354,12 +417,11 @@ export function PayoutCalculator({
               <p>Enter a valid price to see your payout.</p>
             )}
           </div>
-          <a className="btn" href="#payout-timing">
-            When will I get paid? ↓
-          </a>
-          <a className="schedule-link" href="#terms">
-            View fee schedule
-          </a>
+          {plans && volume !== null && (
+            <a className="btn" href={href}>
+              Preview guest checkout →
+            </a>
+          )}
         </div>
       </section>
     );

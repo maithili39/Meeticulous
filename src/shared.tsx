@@ -18,7 +18,6 @@ const groups = [
     [
       ["Online scheduling", live + "/features/online-scheduling"],
       ["Booking pages", live + "/features/booking-pages"],
-      ["Payments", payments],
       ["Reminders", live + "/features/notifications"],
     ],
   ],
@@ -34,7 +33,6 @@ const groups = [
     "Resources",
     [
       ["How it works", live + "/how-it-works"],
-      ["Host fees", fees],
       ["Help center", live + "/help"],
       ["Blog", live + "/blog"],
     ],
@@ -123,12 +121,7 @@ export function Header() {
             </div>
           ))}
           <a href={live + "/pricing"}>Pricing</a>
-          <a href={fees} className="mobile-link">
-            Host fees
-          </a>
-          <a href={payments} className="mobile-link">
-            Payments
-          </a>
+
         </nav>
         <a
           className="find"

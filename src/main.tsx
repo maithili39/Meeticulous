@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Header, fees, payments } from "./shared";
 import { Payments, Checkout } from "./Payments";
@@ -21,9 +22,9 @@ function Guide() {
       </div>
       <h2>Reusable states</h2>
       <p>
-        Segmented controls switch the checkout stage and service type. Line
-        displays individual charges and emphasises totals. Questions expands
-        each answer independently. Header collapses into a mobile menu.
+        Checkout moves from payment method to confirmation and receipt. Line
+        displays charges and totals. Questions expands answers independently.
+        Header collapses into a mobile menu.
       </p>
       <p>
         <strong>PayoutBreakdown</strong> shows the guest total followed by host
@@ -48,8 +49,8 @@ function Guide() {
       </h3>
       <p>
         The original splits checkout, verification and release across several
-        explanations. Hosts can now try a booking, follow three steps and open
-        the fee calculator at the same price.
+        explanations. Hosts can preview a guest payment at their chosen price
+        and follow the transfer through release.
       </p>
       <h3>
         <a href={fees}>Host Fees</a>
@@ -67,29 +68,40 @@ const guide = path === "/design-system";
 document.title =
   (guide ? "Design guide" : path === fees ? "Host Fees" : "Payments") +
   " | Meeticulous";
-createRoot(document.getElementById("root")!).render(
-  <>
-    <a className="skip" href="#content">
-      Skip to content
-    </a>
-    <Header />
-    <div className="redesign-nav">
-      <nav className="wrap" aria-label="Redesigned pages">
-        <a href={fees} aria-current={path === fees ? "page" : undefined}>
-          Host Fees
-        </a>
-        <a
-          href={payments}
-          aria-current={!guide && path !== fees ? "page" : undefined}
-        >
-          Payments
-        </a>
-      </nav>
-    </div>
-    {guide ? <Guide /> : path === fees ? <HostFees /> : <Payments />}
-    <Footer />
-  </>,
-);
+function App() {
+  const [checkout, setCheckout] = useState(payments);
+  return (
+    <>
+      <a className="skip" href="#content">
+        Skip to content
+      </a>
+      <Header />
+      <div className="redesign-nav">
+        <nav className="wrap" aria-label="Redesigned pages">
+          {path === fees ? (
+            <span aria-current="page">Host Fees</span>
+          ) : (
+            <a href={fees}>Host Fees</a>
+          )}
+          {!guide && path !== fees ? (
+            <span aria-current="page">Payments</span>
+          ) : (
+            <a href={checkout}>Payments</a>
+          )}{" "}
+        </nav>
+      </div>
+      {guide ? (
+        <Guide />
+      ) : path === fees ? (
+        <HostFees onCheckout={setCheckout} />
+      ) : (
+        <Payments />
+      )}
+      <Footer />
+    </>
+  );
+}
+createRoot(document.getElementById("root")!).render(<App />);
 import "./responsive.css";
 import "./booking.css";
 import { Footer } from "./Footer";

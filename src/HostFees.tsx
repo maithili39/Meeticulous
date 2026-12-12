@@ -1,7 +1,7 @@
 import { useEffect } from "react";
-import { Plus, ArrowUpRight } from "lucide-react";
-import { live, payments } from "./shared";
-import { PayoutCalculator, Setup, Timeline, Tooltip } from "./Payout";
+import { Plus } from "lucide-react";
+import { live } from "./shared";
+import { PayoutCalculator, Tooltip } from "./Payout";
 import "./host.css";
 import schedule from "./schedule.json";
 
@@ -22,7 +22,11 @@ const refunds = [
     "Payout if booking is non-refundable",
   ],
 ];
-export function HostFees() {
+export function HostFees({
+  onCheckout,
+}: {
+  onCheckout: (href: string) => void;
+}) {
   useEffect(() => {
     function revealSection() {
       const target = document.getElementById(location.hash.slice(1));
@@ -55,31 +59,18 @@ export function HostFees() {
             <h1 aria-label="See what you keep.">
               <span className="initial">S</span>ee what you keep.
             </h1>
-            <p>
-              Guest fee <strong>+₹10</strong> on appointments of ₹300 or more ·
-              Starter <strong>9%</strong> · Pro <strong>0%</strong>
-            </p>
+            <p>Compare Starter and Pro using your price and monthly sales.</p>
           </div>
-          <PayoutCalculator price={price} hostView />
+          <PayoutCalculator price={price} hostView onCheckout={onCheckout} />
         </div>
       </section>
 
       <div className="wrap fee-body">
-        <Timeline />
         <section className="host-help" id="host-guide">
           <div className="help-title">
             <h2>Host guide</h2>
-            <a href={payments + "#booking"}>
-              Preview a host booking page <ArrowUpRight size={16} />
-            </a>
           </div>
           <div className="guide-rows">
-            <details id="setup">
-              <summary>
-                Set up paid bookings <Plus />
-              </summary>
-              <Setup />
-            </details>
             <details id="statement">
               <summary>
                 Read my statement <Plus />

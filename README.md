@@ -1,6 +1,6 @@
 # Meeticulous Payments and Host Fees
 
-A React, TypeScript and Vite redesign for hosts in India. Try the ₹1,500 checkout and follow the example through to a Starter and Pro payout comparison.
+A React, TypeScript and Vite redesign for hosts in India. Compare Starter and Pro first, then preview guest checkout at the same price.
 
 | Page | Private preview | Mobile | Desktop |
 |---|---|---|---|
@@ -15,7 +15,7 @@ A React, TypeScript and Vite redesign for hosts in India. Try the ₹1,500 check
 - The original checkout and payout calculator start with different amounts, making the money harder to follow.
 - The interactive checkout shows payment choices, confirmation and a receipt in one place.
 - A three-step explanation distinguishes booking confirmation from payout release.
-- The selected sample service carries its price into the plan comparison.
+- The fee estimate carries the selected service type and price into checkout.
 
 ## Host Fees rationale
 
@@ -28,8 +28,8 @@ A React, TypeScript and Vite redesign for hosts in India. Try the ₹1,500 check
 
 | Component | Variations |
 |---|---|
-| Checkout | UPI, card, net banking or wallet. Confirmation, receipt and restart retain the method. |
-| Segmented | Selected and unselected demo stages or service types |
+| Checkout | UPI, card, net banking or wallet. Confirmation and receipt retain the method. |
+| BookingEditor | Service selection, dates, time slots and editable booking summary |
 | Line | Standard charge, emphasised total or guest payment |
 | PayoutBreakdown | Appointment deductions or all-in product fee, with an itemised guest total and host payout |
 | PlanCard | Default, recommended, selected, and recommended plus selected |
@@ -43,10 +43,10 @@ A React, TypeScript and Vite redesign for hosts in India. Try the ₹1,500 check
 
 Use Node 20.15+ and npm. Run `npm ci`, `npm run dev`, `npm test` and `npm run build`. Serve dist with a fallback to index.html. Routes are `/features/payments`, `/host-fees` and `/design-system`. The root opens Payments.
 
-The checkout simulates a payment locally. No credentials or transaction details are collected. The calculator uses integer paise, rounds each deduction separately and excludes subscription charges. Actual processing fees vary. The linked official schedule governs.
+The checkout simulates a payment locally. No credentials or transaction details are collected. The calculator uses integer paise, rounds each deduction separately and includes subscription charges only in monthly plan comparisons. Actual processing fees vary. The linked official schedule governs.
 
 Brand assets belong to their respective owners. The logo and demo scenario come from Meeticulous. UPI, RuPay and Paytm marks come from Wikimedia Commons. Google Pay, Visa and Mastercard use the Iconify Logos collection. Bricolage Grotesque and Poppins licenses are in public/assets.
 
-The BookingEditor component opens from Try a booking or Edit. Sample services, January 2027 dates and IST times demonstrate fee changes. [Service selection](docs/screenshots/booking-1280.jpg) · [Time selection](docs/screenshots/time-1280.jpg) · [Footer](docs/screenshots/footer-1280.jpg).
+The BookingEditor component opens from Edit booking in the appointment checkout. Sample services, January 2027 dates and IST times demonstrate fee changes. [Service selection](docs/screenshots/booking-1280.jpg) · [Time selection](docs/screenshots/time-1280.jpg) · [Footer](docs/screenshots/footer-1280.jpg).
 
 The footer uses the inverse logo and four mascot illustrations from https://meeticulous.com/host-fees for this design exercise.
