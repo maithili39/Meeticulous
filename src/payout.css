@@ -1,0 +1,334 @@
+.redesign-nav {
+  background: var(--cream);
+  border-bottom: 1px solid var(--border);
+}
+.redesign-nav nav {
+  display: flex;
+  gap: clamp(16px, 4vw, 36px);
+  min-height: 46px;
+}
+.redesign-nav a {
+  font-size: 0.86rem;
+  padding: 11px 0;
+  border-bottom: 2px solid transparent;
+}
+.redesign-nav a[aria-current="page"] {
+  color: var(--wine);
+  font-weight: 600;
+  border-color: var(--wine);
+}
+.fee-facts,
+.fee-entry,
+.payout-timeline,
+.plan-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.fee-facts > div,
+.fee-entry > a,
+.payout-timeline li,
+.plan-card,
+.decision-inputs,
+.waterfall {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  min-width: 0;
+}
+.fee-facts strong {
+  font: 700 clamp(2rem, 5vw, 4rem)/1 Bricolage;
+  color: var(--wine);
+}
+.fee-facts p {
+  font-size: 0.88rem;
+  margin-top: 6px;
+}
+.fee-body {
+  display: grid;
+  grid-template-columns: 172px minmax(0, 1fr);
+  gap: 32px;
+  padding-block: 48px;
+}
+.fee-toc {
+  position: sticky;
+  top: 24px;
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  font-size: 0.86rem;
+}
+.fee-toc a:hover,
+.decision-section a,
+.preview-host,
+.host-quote a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--wine);
+}
+.fee-entry {
+  margin-top: 14px;
+}
+.fee-entry > a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  color: var(--wine);
+  font-weight: 600;
+}
+.fee-entry > a:hover {
+  background: var(--cream);
+}
+.decision-section {
+  margin-block: 42px;
+  scroll-margin-top: 18px;
+}
+.decision-section > h2 {
+  font-size: clamp(1.8rem, 4vw, 2.7rem);
+  margin-bottom: 12px;
+}
+.payment-decisions {
+  padding-bottom: 8px;
+}
+.payout-timeline {
+  padding: 0;
+  list-style: none;
+  margin: 16px 0;
+}
+.payout-timeline li {
+  display: flex;
+  gap: 10px;
+  background: var(--cream);
+}
+.payout-timeline li svg {
+  flex-shrink: 0;
+  color: var(--wine);
+}
+.payout-timeline p {
+  font-size: 0.85rem;
+  margin-top: 4px;
+}
+.break-even {
+  display: grid;
+  gap: 3px;
+  background: var(--wine);
+  color: white;
+  border-radius: 16px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+}
+.break-even span {
+  font-size: 0.9rem;
+}
+.decision-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(0, 2fr);
+  gap: 16px;
+  align-items: start;
+}
+.decision-inputs {
+  display: grid;
+  gap: 13px;
+  background: var(--cream);
+  font-size: 0.86rem;
+}
+.decision-inputs label {
+  display: grid;
+  gap: 4px;
+  font-weight: 600;
+}
+.decision-inputs input:not([type="checkbox"]),
+.decision-inputs select {
+  width: 100%;
+  min-height: 44px;
+  background: white;
+  border: 1px solid #c7aeb6;
+  border-radius: 8px;
+  padding: 8px;
+  font: inherit;
+}
+.decision-inputs .check-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+}
+.decision-inputs input[type="checkbox"] {
+  accent-color: var(--wine);
+  width: 18px;
+  height: 18px;
+}
+.setup-warning {
+  color: var(--wine);
+}
+.plan-cards {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 8px;
+}
+.plan-card {
+  display: flex;
+  align-items: start;
+  flex-direction: column;
+  gap: 8px;
+}
+.plan-card[data-selected="true"] {
+  border-color: var(--wine);
+  box-shadow: inset 0 0 0 1px var(--wine);
+}
+.plan-heading,
+.term-row {
+  display: flex;
+  align-items: start;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.plan-card p {
+  font-size: 0.88rem;
+}
+.plan-badge {
+  background: var(--blush);
+  color: var(--wine);
+  border-radius: 999px;
+  padding: 3px 8px;
+  font-size: 0.73rem;
+  font-weight: 600;
+}
+.plan-card .plan-saving {
+  font-weight: 600;
+  color: var(--wine);
+}
+.plan-button {
+  color: var(--wine);
+  font-size: 0.83rem;
+  text-align: left;
+  border-top: 1px solid var(--border);
+  padding-block: 8px 0;
+  min-height: 44px;
+  margin-top: auto;
+}
+.plan-button:hover {
+  text-decoration: underline;
+}
+.waterfall {
+  margin-top: 15px;
+}
+.waterfall .line span:last-child {
+  text-align: right;
+  flex-shrink: 0;
+}
+.term-row {
+  margin-block: 10px;
+  align-items: start;
+}
+.term {
+  font-size: 0.84rem;
+  max-width: 310px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: white;
+}
+.term summary {
+  cursor: pointer;
+  color: var(--wine);
+  min-height: 40px;
+  padding: 6px 10px;
+}
+.term summary span {
+  border: 1px solid;
+  border-radius: 99px;
+  width: 19px;
+  text-align: center;
+}
+.term > span {
+  display: block;
+  padding: 0 10px 10px;
+}
+.refund-table,
+.legal-copy table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-block: 12px;
+  font-size: 0.85rem;
+}
+.refund-table :is(th, td),
+.legal-copy :is(th, td) {
+  text-align: left;
+  border: 1px solid var(--border);
+  padding: 8px;
+  vertical-align: top;
+}
+.refund-table thead,
+.legal-copy thead {
+  background: var(--cream);
+}
+.schedule details {
+  border-bottom: 1px solid var(--border);
+  scroll-margin-top: 16px;
+}
+.schedule summary {
+  display: list-item;
+  color: var(--wine);
+  padding: 12px 0;
+  font-weight: 600;
+}
+.legal-copy {
+  overflow-x: auto;
+  font-size: 0.9rem;
+  padding-bottom: 14px;
+}
+.legal-copy p {
+  margin-bottom: 10px;
+}
+.host-quote {
+  border-left: 4px solid var(--wine);
+  padding: 16px 22px;
+  background: var(--cream);
+  margin: 36px 0;
+}
+.host-quote blockquote {
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+.host-quote figcaption {
+  font-size: 0.86rem;
+}
+@media (max-width: 900px) {
+  .fee-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fee-toc {
+    display: none;
+  }
+}
+@media (max-width: 680px) {
+  .fee-body {
+    padding-block: 30px;
+  }
+  .decision-layout,
+  .plan-cards,
+  .payout-timeline,
+  .fee-entry {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fee-facts {
+    gap: 6px;
+  }
+  .fee-facts > div {
+    padding: 10px 7px;
+    border-radius: 10px;
+  }
+  .fee-facts strong {
+    font-size: 1.75rem;
+  }
+  .fee-facts p {
+    font-size: 0.75rem;
+  }
+  .refund-table {
+    font-size: 0.71rem;
+  }
+  .refund-table :is(th, td) {
+    padding: 5px;
+  }
+}

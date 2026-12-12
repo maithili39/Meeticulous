@@ -23,6 +23,8 @@ import {
   CheckItem,
   money,
 } from "./shared";
+import { PayoutCalculator, Setup, Timeline } from "./Payout";
+import { Testimonial } from "./Testimonials";
 import { quote } from "./fees.mjs";
 
 const methods = ["UPI", "Card", "Net banking", "Wallet"];
@@ -171,8 +173,8 @@ export function Payments() {
             </h1>
             <p>
               Accept UPI, cards, net banking and wallets right on your booking
-              page. Clients pay upfront, and your payout goes straight to your
-              bank.
+              page. Clients pay upfront. Payouts are usually released about 24
+              hours after the session ends.
             </p>
             <div className="actions">
               <button className="btn" onClick={open}>
@@ -241,48 +243,21 @@ export function Payments() {
           ),
         )}
       </div>
-      <section className="wrap journey">
-        <h2>
-          From booking to <em>bank account</em>
-        </h2>
-        <div className="steps">
-          {[
-            [
-              <CalendarDays />,
-              "Your client books",
-              "They choose a time and pay at checkout. An unsuccessful payment leaves the slot open.",
-            ],
-            [
-              <ShieldCheck />,
-              "Payment is verified",
-              "Meeticulous checks the payment before confirming the booking by WhatsApp and email.",
-            ],
-            [
-              <Landmark />,
-              "You get paid",
-              "With KYC complete, payouts are typically released about 24 hours after the session ends.",
-            ],
-          ].map(([icon, title, body]) => (
-            <article key={String(title)}>
-              <div className="tile">{icon}</div>
-              <h3>{title}</h3>
-              <p>{body}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-      <section className="wrap highlight">
-        <div>
-          <h2>What lands in your bank?</h2>
-          <p>Compare the deductions on Starter and Pro for your own price.</p>
-        </div>
+      <div className="wrap payment-decisions">
+        <Timeline />
+        <Setup />
+        <PayoutCalculator
+          price={String(services[booking.service].price / 100)}
+          key={version}
+        />
         <a
-          className="btn"
+          className="preview-host"
           href={fees + "?price=" + services[booking.service].price / 100}
         >
-          Compare at {money(services[booking.service].price)}
+          Read the Host Fee Schedule →
         </a>
-      </section>
+        <Testimonial id="arjun" />
+      </div>
       <Questions
         title="Payment questions"
         items={[

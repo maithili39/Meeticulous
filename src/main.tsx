@@ -1,6 +1,8 @@
 import { createRoot } from "react-dom/client";
 import { Header, fees, payments } from "./shared";
 import { Payments, Checkout } from "./Payments";
+import { PayoutCalculator, Timeline } from "./Payout";
+import { Questions } from "./shared";
 import { HostFees } from "./HostFees";
 import "./styles.css";
 
@@ -23,6 +25,23 @@ function Guide() {
         displays individual charges and emphasises totals. Questions expands
         each answer independently. Header collapses into a mobile menu.
       </p>
+      <p>
+        <strong>PayoutBreakdown</strong> shows the guest total followed by host
+        deductions. <strong>PlanCard</strong> highlights the recommended plan
+        independently of the selected breakdown. <strong>Tooltip</strong>{" "}
+        expands definitions on tap or keyboard activation.
+      </p>
+      <PayoutCalculator />
+      <Timeline />
+      <Questions
+        title="FAQ item"
+        items={[
+          [
+            "When is payment released?",
+            "Typically about 24 hours after the session ends.",
+          ],
+        ]}
+      />
       <h2>Design rationale</h2>
       <h3>
         <a href={payments}>Payments</a>
@@ -54,6 +73,19 @@ createRoot(document.getElementById("root")!).render(
       Skip to content
     </a>
     <Header />
+    <div className="redesign-nav">
+      <nav className="wrap" aria-label="Redesigned pages">
+        <a
+          href={payments}
+          aria-current={!guide && path !== fees ? "page" : undefined}
+        >
+          Payments
+        </a>
+        <a href={fees} aria-current={path === fees ? "page" : undefined}>
+          Host Fees
+        </a>
+      </nav>
+    </div>
     {guide ? <Guide /> : path === fees ? <HostFees /> : <Payments />}
     <Footer />
   </>,

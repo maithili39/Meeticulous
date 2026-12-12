@@ -1,0 +1,339 @@
+import { useState } from "react";
+import { Banknote, Clock, Landmark } from "lucide-react";
+import { Line, money } from "./shared";
+import { parsePrice, quote } from "./fees.mjs";
+import "./payout.css";
+
+const definitions = {
+  TDS: "Income tax withheld from your listed price and credited against your PAN.",
+  TCS: "GST collected at source and credited against your GSTIN. On appointments, it applies when you are GST registered.",
+  "Razorpay Route":
+    "The service Meeticulous uses to send your share of a payment to your payout account.",
+  "Linked Account":
+    "Your verified Razorpay payout account connected to your bank details.",
+};
+export function Tooltip({ term }: { term: keyof typeof definitions }) {
+  return (
+    <details className="term">
+      <summary>
+        {term} <span aria-hidden="true">?</span>
+      </summary>
+      <span>{definitions[term]}</span>
+    </details>
+  );
+}
+
+export function Timeline() {
+  return (
+    <section id="payout-timing" className="decision-section">
+      <h2>When you get paid</h2>
+      <p>
+        Release is typically about{" "}
+        <strong>24 hours after the session ends</strong>.
+      </p>
+      <ol className="payout-timeline">
+        <li>
+          <Banknote />
+          <div>
+            <strong>Guest pays</strong>
+            <p>Example · 15 Jan, 10 am IST. Payment confirms the booking.</p>
+          </div>
+        </li>
+        <li>
+          <Clock />
+          <div>
+            <strong>Transfer is held</strong>
+            <p>Your session ends on 16 Jan at 5 pm IST.</p>
+          </div>
+        </li>
+        <li>
+          <Landmark />
+          <div>
+            <strong>Payout is released</strong>
+            <p>
+              Around 17 Jan, 5 pm IST, if verification is complete and there are
+              no disputes.
+            </p>
+          </div>
+        </li>
+      </ol>
+      <div className="term-row">
+        <Tooltip term="Razorpay Route" />
+        <Tooltip term="Linked Account" />
+      </div>
+    </section>
+  );
+}
+
+export function Setup() {
+  return (
+    <section className="decision-section setup">
+      <h2>Set up paid bookings</h2>
+      <ol className="payout-timeline">
+        <li>
+          <div>
+            <strong>Add your PAN</strong>
+            <p>Do this before your first paid booking.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Complete KYC</strong>
+            <p>Verify your identity to activate payouts.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Add bank details</strong>
+            <p>Connect the account that will receive your payouts.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+  );
+}
+
+export function PayoutBreakdown({
+  result,
+  product,
+}: {
+  result: ReturnType<typeof quote>;
+  product: boolean;
+}) {
+  return (
+    <div className="waterfall">
+      <Line name="Guest pays" value={money(result.total, true)} strong />
+      <Line
+        name="Guest platform fee (included above)"
+        value={money(result.platform, true)}
+      />
+      <Line name="Your listed price" value={money(result.price, true)} />
+      <Line
+        name={product ? "All-in commission" : "Commission"}
+        value={"−" + money(result.commission, true)}
+      />
+      {!product && (
+        <>
+          <Line
+            name="Payment processing (~2%)"
+            value={"−" + money(result.gateway, true)}
+          />
+          <Line name="TDS" value={"−" + money(result.tds, true)} />
+          <Line name="TCS" value={"−" + money(result.tcs, true)} />
+        </>
+      )}
+      <Line
+        name="You receive per booking"
+        value={money(result.payout, true)}
+        strong
+      />
+    </div>
+  );
+}
+
+type PlanProps = {
+  pro?: boolean;
+  product?: boolean;
+  selected: boolean;
+  recommended: boolean;
+  onSelect: () => void;
+  net?: number;
+  savings?: number;
+};
+export function PlanCard({
+  pro,
+  product,
+  selected,
+  recommended,
+  onSelect,
+  net,
+  savings,
+}: PlanProps) {
+  return (
+    <article className="plan-card" data-selected={selected}>
+      <div className="plan-heading">
+        <h3>{pro ? "Pro" : "Starter"}</h3>
+        {recommended && <span className="plan-badge">Recommended</span>}
+      </div>
+      <p>{product ? (pro ? "6%" : "12%") : pro ? "0%" : "9%"} commission</p>
+      {net !== undefined && (
+        <p>
+          <strong>{money(net, true)}</strong> kept per month after subscription
+        </p>
+      )}
+      {recommended && savings !== undefined && (
+        <p className="plan-saving">
+          {pro ? "Pro" : "Starter"} is cheaper by {money(savings, true)}/month
+        </p>
+      )}
+      <button
+        className="plan-button"
+        type="button"
+        aria-pressed={selected}
+        onClick={onSelect}
+      >
+        {selected ? "Showing" : "Show"} {pro ? "Pro" : "Starter"} breakdown
+      </button>
+    </article>
+  );
+}
+
+export function PayoutCalculator({
+  price: initial = "1000",
+}: {
+  price?: string;
+}) {
+  const [priceInput, setPrice] = useState(initial);
+  const [volumeInput, setVolume] = useState("3");
+  const [product, setProduct] = useState(false);
+  const [pan, setPan] = useState(true);
+  const [gst, setGst] = useState(false);
+  const [annual, setAnnual] = useState(false);
+  const [selected, setSelected] = useState<number | null>(null);
+  const price = parsePrice(priceInput);
+  const volume = /^\d{1,4}$/.test(volumeInput) ? Number(volumeInput) : null;
+  const plans =
+    price === null
+      ? null
+      : [false, true].map((pro) => quote(price, { pro, product, pan, gst }));
+  const subscription = annual ? 119900 : 19900 * 12;
+  const difference =
+    plans && volume !== null
+      ? (plans[1].payout - plans[0].payout) * volume * 12 - subscription
+      : null;
+  const winner =
+    difference === null || difference === 0 ? null : Number(difference > 0);
+  const active = selected ?? winner ?? 0;
+  return (
+    <section id="plans" className="decision-section">
+      <h2>Which plan costs less?</h2>
+      <div className="break-even">
+        <strong>Pro break-even for appointments</strong>
+        <span>
+          ₹2,212/month on monthly Pro · ₹1,111/month on annual Pro in listed
+          sales.
+        </span>
+      </div>
+      <div className="decision-layout">
+        <div className="decision-inputs">
+          <label>
+            What you sell
+            <select
+              value={product ? "product" : "appointment"}
+              onChange={(e) => setProduct(e.target.value === "product")}
+            >
+              <option value="appointment">Appointments</option>
+              <option value="product">Digital products</option>
+            </select>
+          </label>
+          <label>
+            Price per {product ? "sale" : "session"} (₹)
+            <input
+              value={priceInput}
+              inputMode="decimal"
+              onChange={(e) => setPrice(e.target.value)}
+              aria-invalid={price === null}
+            />
+            {price === null && (
+              <small>
+                Enter ₹0 or a price of ₹100 or more, up to two decimal places.
+              </small>
+            )}
+          </label>
+          <label>
+            {product ? "Sales" : "Sessions"} per month
+            <input
+              value={volumeInput}
+              inputMode="numeric"
+              onChange={(e) => setVolume(e.target.value)}
+              aria-invalid={volume === null}
+            />
+            {volume === null && (
+              <small>Enter a whole number from 0 to 9,999.</small>
+            )}
+          </label>
+          <label>
+            Pro billing
+            <select
+              value={annual ? "year" : "month"}
+              onChange={(e) => setAnnual(e.target.value === "year")}
+            >
+              <option value="month">₹199 billed monthly</option>
+              <option value="year">₹1,199 billed annually</option>
+            </select>
+          </label>
+          {!product && (
+            <>
+              <label className="check-option">
+                <input
+                  type="checkbox"
+                  checked={pan}
+                  onChange={(e) => setPan(e.target.checked)}
+                />{" "}
+                PAN on file
+              </label>
+              <label className="check-option">
+                <input
+                  type="checkbox"
+                  checked={gst}
+                  onChange={(e) => setGst(e.target.checked)}
+                />{" "}
+                GST registered (+0.5% TCS)
+              </label>
+              <div className="term-row">
+                <Tooltip term="TDS" />
+                <Tooltip term="TCS" />
+              </div>
+            </>
+          )}
+          {!product && !pan && (
+            <p className="setup-warning">
+              Add your PAN before your first paid booking and complete KYC for
+              payouts.
+            </p>
+          )}
+        </div>
+        <div>
+          <div className="plan-cards">
+            {[false, true].map((pro, i) => (
+              <PlanCard
+                key={i}
+                pro={pro}
+                product={product}
+                selected={active === i}
+                recommended={winner === i}
+                onSelect={() => setSelected(i)}
+                net={
+                  plans && volume !== null
+                    ? Math.round(
+                        plans[i].payout * volume -
+                          (pro ? subscription / 12 : 0),
+                      )
+                    : undefined
+                }
+                savings={
+                  difference === null
+                    ? undefined
+                    : Math.round(Math.abs(difference) / 12)
+                }
+              />
+            ))}
+          </div>
+          <small aria-live="polite">
+            {difference === 0
+              ? "Both plans cost the same at this volume. "
+              : winner !== null
+                ? "Recommended: " + (winner ? "Pro" : "Starter") + ". "
+                : ""}
+            {annual ? "Annual subscription averaged over 12 months. " : ""}
+            Compare appointment gateway fees at an estimated 2%, using the
+            advertised Pro prices.
+          </small>
+          {plans && (
+            <PayoutBreakdown result={plans[active]} product={product} />
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}

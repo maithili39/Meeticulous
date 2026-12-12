@@ -15,12 +15,12 @@ A React, TypeScript and Vite redesign for hosts in India. Try the ₹1,500 check
 - The original checkout and payout calculator start with different amounts, making the money harder to follow.
 - The interactive checkout shows payment choices, confirmation and a receipt in one place.
 - A three-step explanation distinguishes booking confirmation from payout release.
-- The example link carries the same price into the fee comparison.
+- The selected sample service carries its price into the plan comparison.
 
 ## Host Fees rationale
 
 - Hosts setting prices have to compare two separate worked examples and interpret several exceptions.
-- One editable price updates both plans alongside the guest total.
+- Price and monthly volume update the plan recommendation and show the selected payout line by line.
 - The service type changes the calculation and hides irrelevant tax controls.
 - Explanations cover thresholds, KYC, adjustments and refunds alongside the official agreement.
 
@@ -31,7 +31,11 @@ A React, TypeScript and Vite redesign for hosts in India. Try the ₹1,500 check
 | Checkout | UPI, card, net banking or wallet. Confirmation, receipt and restart retain the method. |
 | Segmented | Selected and unselected demo stages or service types |
 | Line | Standard charge, emphasised total or guest payment |
-| Questions | Independent open and closed answers |
+| PayoutBreakdown | Appointment deductions or all-in product fee, with an itemised guest total and host payout |
+| PlanCard | Default, recommended, selected, and recommended plus selected |
+| Timeline | Payment, held transfer and release with a dated example |
+| Tooltip | Closed label and expanded plain-language definition |
+| FAQ item | Independently collapsed or expanded answer |
 | Header | Desktop dropdowns, mobile menu, outside click and Escape |
 | Footer | Scrolling feature strip, responsive link groups, animated wordmark, reduced-motion mode |
 
