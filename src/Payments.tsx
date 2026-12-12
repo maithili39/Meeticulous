@@ -27,7 +27,7 @@ import {
 } from "lucide-react";
 
 import "./payments.css";
-import { Line, money, live, Questions } from "./shared";
+import { Line, money, live, fees, Questions } from "./shared";
 import { quote, parsePrice } from "./fees.mjs";
 
 const methods = [
@@ -487,6 +487,61 @@ function Timeline({
   );
 }
 
+function PaymentBenefits() {
+  return (
+    <section
+      className="wrap payment-benefits"
+      aria-labelledby="benefits-heading"
+    >
+      <div className="benefits-heading">
+        <small>FROM BOOKING TO YOUR BANK</small>
+        <h2 id="benefits-heading">
+          Less chasing.
+          <br />
+          <em>More clarity.</em>
+        </h2>
+        <p>Payment, confirmation and records stay connected.</p>
+      </div>
+      <div className="benefit-rows">
+        {[
+          [
+            "01",
+            "A booking confirmed by payment",
+            "Meeticulous verifies the payment before reserving the slot. Guests receive confirmation by email and WhatsApp.",
+          ],
+          [
+            "02",
+            "Records you can reconcile",
+            "Your dashboard records payments and their deductions. Meeticulous invoices its fees. You invoice your service.",
+          ],
+          [
+            "03",
+            "A clear route to your bank",
+            "Payouts appear as held and released in the dashboard. Verification, refunds or disputes can affect release.",
+          ],
+        ].map(([number, title, body]) => (
+          <details key={number}>
+            <summary>
+              <span>
+                <small>{number}</small>
+                {title}
+              </span>
+              <Plus size={18} />
+            </summary>
+            <p>{body}</p>
+          </details>
+        ))}
+      </div>
+      <a className="fee-reference" href={fees}>
+        <span>
+          <strong>What will I keep?</strong>
+          <small>Compare plans and see your estimated payout.</small>
+        </span>
+        <ArrowRight size={21} />
+      </a>
+    </section>
+  );
+}
 function RefundExample({ price }: { price: number }) {
   const [scenario, select] = useState(0);
   const options = [
@@ -599,6 +654,7 @@ export function Payments() {
         !["failed", "refunded", "pending"].includes(step) && (
           <Timeline booking={booking} duration={service.duration} />
         )}
+      {paid && <PaymentBenefits />}
       <Questions
         title={paid ? "Payment questions" : "Booking questions"}
         items={

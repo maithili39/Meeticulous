@@ -30,7 +30,7 @@ footer :focus-visible {
   font: 700 clamp(1.55rem, 8vw, 7.75rem)/0.95 Bricolage;
   letter-spacing: -0.045em;
 }
-.join span {
+.join-arrow {
   display: grid;
   place-items: center;
   width: clamp(48px, 7vw, 116px);
@@ -39,7 +39,7 @@ footer :focus-visible {
   border: clamp(3px, 0.48vw, 6px) solid;
   transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.join:is(:hover, :focus-visible) span {
+.join:is(:hover, :focus-visible) .join-arrow {
   transform: rotate(45deg);
   background: white;
   border-color: white;
@@ -314,5 +314,32 @@ footer :focus-visible {
   }
   .doodles {
     display: none;
+  }
+}
+
+.join-text {
+  font: inherit;
+}
+.join-payments {
+  font-size: clamp(1.15rem, 5.8vw, 5.85rem);
+  white-space: nowrap;
+  gap: clamp(10px, 2vw, 30px);
+}
+.join-arrow {
+  flex-shrink: 0;
+}
+.ticker {
+  width: calc(100% + 120px);
+  margin-left: -60px;
+  transform: rotate(-1.5deg);
+}
+@media (max-width: 400px) {
+  .join-payments {
+    font-size: 5.7vw;
+    padding-inline: 12px;
+    gap: 10px;
+  }
+  .join-payments .join-arrow {
+    width: 38px;
   }
 }

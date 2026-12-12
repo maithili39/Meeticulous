@@ -592,3 +592,73 @@
     box-shadow: 0 0 0 5px white;
   }
 }
+
+.payment-benefits {
+  max-width: 820px;
+  padding-top: 48px;
+}
+.benefits-heading {
+  text-align: center;
+  margin-bottom: 24px;
+}
+.benefits-heading > small {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--wine);
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+.benefits-heading h2 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  margin-bottom: 12px;
+}
+.benefit-rows summary > span {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.benefit-rows summary small {
+  color: var(--wine);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.benefit-rows details p {
+  padding-left: 36px;
+}
+.fee-reference {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--cream);
+  padding: 20px 24px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  margin-top: 24px;
+}
+.fee-reference:hover {
+  border-color: var(--wine);
+}
+.fee-reference strong {
+  color: var(--wine);
+}
+.fee-reference small {
+  margin-top: 3px;
+}
+@media (max-width: 600px) {
+  .payment-benefits {
+    padding-top: 32px;
+  }
+  .benefit-rows summary {
+    font-size: 0.88rem;
+  }
+  .benefits-heading p {
+    font-size: 0.9rem;
+  }
+  .fee-reference {
+    padding: 16px;
+  }
+  .fee-reference small {
+    font-size: 0.76rem;
+  }
+}

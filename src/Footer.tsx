@@ -175,9 +175,15 @@ export function Footer({
   const [expanded, toggle] = useState("");
   return (
     <footer>
-      <a className="join" href={start}>
-        {action}{" "}
-        <span>
+      <a
+        className={
+          "join" +
+          (action === "Start accepting payments" ? " join-payments" : "")
+        }
+        href={start}
+      >
+        <strong className="join-text">{action}</strong>{" "}
+        <span className="join-arrow" aria-hidden="true">
           <ArrowUpRight size="54%" />
         </span>
       </a>
