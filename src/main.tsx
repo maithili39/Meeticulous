@@ -62,7 +62,7 @@ function Guide() {
     </main>
   );
 }
-const path = location.pathname.replace(/\/$/, "");
+const path = location.pathname.replace(/\/$/, "") || fees;
 const guide = path === "/design-system";
 document.title =
   (guide ? "Design guide" : path === fees ? "Host Fees" : "Payments") +
@@ -75,14 +75,14 @@ createRoot(document.getElementById("root")!).render(
     <Header />
     <div className="redesign-nav">
       <nav className="wrap" aria-label="Redesigned pages">
+        <a href={fees} aria-current={path === fees ? "page" : undefined}>
+          Host Fees
+        </a>
         <a
           href={payments}
           aria-current={!guide && path !== fees ? "page" : undefined}
         >
           Payments
-        </a>
-        <a href={fees} aria-current={path === fees ? "page" : undefined}>
-          Host Fees
         </a>
       </nav>
     </div>
