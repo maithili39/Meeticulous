@@ -110,24 +110,14 @@ header {
 }
 .nav-wrap,
 nav,
-.actions,
 .btn,
 .find,
 .menu,
-.tag,
-.security,
 .booking,
 .tile,
 .line,
 .methods button,
-.segment,
-.brands,
-.highlight,
-summary,
-.notice,
-.field,
-.presets,
-.inputs label {
+summary {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -188,8 +178,7 @@ nav button[aria-expanded="true"] {
   width: 44px;
   height: 44px;
 }
-.menu,
-.mobile-link {
+.menu {
   display: none;
 }
 .btn {
@@ -212,163 +201,18 @@ nav button[aria-expanded="true"] {
   font-size: 0.86rem;
   padding: 9px 20px;
 }
-.outline {
-  color: var(--wine);
-  background: #ffffffc9;
-  border-color: #d8adb9;
-}
-.outline:hover {
-  background: var(--blush);
-}
-.hero,
-.fee-hero {
-  background:
-    radial-gradient(
-      ellipse 45% 80% at 78% 50%,
-      #fbcdd6 0%,
-      #ffe9ed88 60%,
-      transparent 100%
-    ),
-    linear-gradient(120deg, #fffcfb, #fbf5f3);
-  overflow: hidden;
-}
-.split {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 20px;
-  padding: 78px 0 62px;
-}
-.tag {
-  display: inline-flex;
-  background: #fbe3e8;
-  color: var(--wine);
-  padding: 6px 14px;
-  border-radius: 50px;
-  font-weight: 600;
-  font-size: 0.88rem;
-}
-h1 {
-  margin: 21px 0 25px;
-}
-.copy p,
-.intro p {
-  font-size: 1.11rem;
-  line-height: 1.75;
-  max-width: 505px;
-}
-.copy em {
-  position: relative;
-  white-space: nowrap;
-}
-.copy em:after {
-  content: "";
-  position: absolute;
-  right: 0;
-  bottom: -6px;
-  width: 48%;
-  height: 9px;
-  border-top: 5px solid #ef8197;
-  border-radius: 50%;
-  transform: rotate(-3deg);
-}
-.actions {
-  gap: 14px;
-  margin: 31px 0 19px;
-  flex-wrap: wrap;
-}
-.security {
-  font-size: 0.87rem;
-  gap: 7px;
-}
-.scene {
-  position: relative;
-  isolation: isolate;
-}
-.scene:before,
-.scene:after {
-  content: "";
-  position: absolute;
-  inset: 4% -3% 14%;
-  border: 1px solid #df74954a;
-  border-radius: 50%;
-  transform: rotate(-29deg);
-  z-index: -2;
-}
-.scene:after {
-  inset: 0 -8% 10%;
-}
 .checkout {
-  width: min(100%, 380px);
+  width: 100%;
   margin: auto;
-  position: relative;
 }
 .paper {
   background: #fff;
-  padding: 24px 26px 27px;
-  border-radius: 25px;
-  border: 1px solid #f5ebee;
+  padding: 0 5% 24px;
+  border-radius: 19px;
+  border: 1px solid var(--border);
   box-shadow:
     0 24px 52px -13px #70112b29,
     0 3px 8px #5d13200a;
-  min-height: 371px;
-}
-.plastic {
-  width: 248px;
-  height: 154px;
-  position: absolute;
-  right: 3%;
-  top: -20px;
-  transform: rotate(16deg);
-  z-index: -1;
-  border-radius: 20px;
-  background: linear-gradient(130deg, #f07592, #bb1d4e 50%, #7d0525);
-  box-shadow:
-    inset 0 2px 2px #ffffff66,
-    0 16px 32px #620c2526;
-  color: white;
-  overflow: hidden;
-}
-.plastic svg {
-  position: absolute;
-  right: 19px;
-  top: 18px;
-}
-.plastic i {
-  position: absolute;
-  inset: 64% -30% -35% 10%;
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 10px #ffffff22,
-    0 0 0 21px #ffffff20,
-    0 0 0 33px #ffffff1a,
-    0 0 0 47px #ffffff16;
-  transform: rotate(-34deg);
-}
-.coin {
-  position: absolute;
-  width: 98px;
-  bottom: 19%;
-  left: 5%;
-  z-index: 2;
-  transform: rotate(-45deg);
-  filter: drop-shadow(2px 12px 9px #9b48163b);
-  pointer-events: none;
-}
-.shine {
-  position: absolute;
-  left: 6%;
-  top: 4%;
-  color: #e0506f;
-  font-size: 42px;
-  transform: rotate(-12deg);
-}
-.shine:after {
-  content: "✦";
-  position: absolute;
-  font-size: 20px;
-  left: -13px;
-  top: 34px;
 }
 .booking {
   gap: 13px;
@@ -388,14 +232,7 @@ h1 {
   font: 600 1.05rem/1.5 Poppins;
   letter-spacing: -0.025em;
 }
-.booking span {
-  margin-left: auto;
-  border-radius: 7px;
-  background: var(--cream);
-  padding: 4px 9px;
-  font-size: 0.75rem;
-  color: #765b62;
-}
+
 .line {
   justify-content: space-between;
   font-size: 0.88rem;
@@ -427,12 +264,11 @@ h1 {
   gap: 5px;
   border: 1px solid var(--border);
   border-radius: 11px;
-  font-size: 0.72rem;
+  font-size: 0.84rem;
   height: 67px;
   letter-spacing: -0.03em;
 }
-.methods button[aria-pressed="true"],
-.presets button:hover {
+.methods button[aria-pressed="true"] {
   color: var(--wine);
   border-color: var(--wine);
   background: #fff4f6;
@@ -449,29 +285,6 @@ h1 {
   min-height: 46px;
   padding: 10px;
 }
-.segment {
-  padding: 4px;
-  gap: 1px;
-  width: fit-content;
-  margin: 23px auto 0;
-  background: #eddfe2;
-  border-radius: 30px;
-}
-.segment button {
-  font-size: 0.85rem;
-  min-height: 39px;
-  flex: 1;
-  padding: 7px 17px;
-  border-radius: 25px;
-  white-space: nowrap;
-  color: #664952;
-}
-.segment button[aria-pressed="true"] {
-  background: white;
-  color: var(--wine);
-  box-shadow: 0 2px 7px #54132912;
-  font-weight: 600;
-}
 .paid {
   text-align: center;
   display: grid;
@@ -482,74 +295,13 @@ h1 {
 .paid svg {
   color: #228158;
 }
-.paper > .strong + .pay {
-  margin-top: 37px;
-}
-.brands {
-  justify-content: space-evenly;
-  gap: 30px;
-  padding: 40px 0;
-  border-bottom: 1px solid var(--border);
-}
-.brands img {
-  width: 90px;
-  height: 31px;
-  object-fit: contain;
-  max-width: 100%;
-}
-.brands img:nth-child(3) {
-  width: 82px;
-}
-.brands img:nth-child(4) {
-  width: 73px;
-}
-.brands img:nth-child(5) {
-  height: 40px;
-}
-.journey,
-.faq,
-.guide {
-  padding: 78px 0;
-}
-.journey h2 {
-  text-align: center;
-}
-.steps {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 26px;
-  margin-top: 40px;
-}
 article {
   padding: 28px;
   border: 1px solid var(--border);
   border-radius: 22px;
 }
-article h3,
-.guide h3 {
+article h3 {
   margin: 22px 0 12px;
-}
-.highlight {
-  background: var(--cream);
-  border-radius: 24px;
-  justify-content: space-between;
-  padding: 42px;
-  gap: 25px;
-  margin-bottom: 24px;
-}
-.highlight h2 {
-  font-size: 2.1rem;
-}
-.highlight p {
-  margin-top: 9px;
-}
-.highlight .btn {
-  flex: none;
-}
-.faq {
-  display: grid;
-  grid-template-columns: 1fr 1.55fr;
-  gap: 40px;
 }
 summary {
   justify-content: space-between;
@@ -564,7 +316,7 @@ summary svg {
   flex: none;
   color: var(--wine);
 }
-details[open] svg {
+details[open] > summary svg {
   transform: rotate(45deg);
 }
 details {
@@ -572,13 +324,4 @@ details {
 }
 details p {
   padding-bottom: 22px;
-}
-p a,
-.guide h3 a,
-.notice a,
-.highlight div a,
-.reset {
-  color: var(--wine);
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }

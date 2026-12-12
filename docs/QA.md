@@ -1,8 +1,13 @@
-# Validation
+# Local verification
 
-Browser checks covered both routes at 375px and 1280px. Neither route had horizontal overflow or unloaded images at those widths. Full-page screenshots are in screenshots/. The export may omit the scrollbar.
+- Production build and six fee tests passed. Run `npm run build` and `npm test` to repeat.
+- Both pages were captured in Edge at 375×900 and 1280×900. Images decoded and the document fit the viewport at both widths.
+- The default payment button was fully visible with zero scroll. Its centre passed a pointer hit test at 375×667, 375×812, 375×900, 1280×720, 1280×768 and 1280×900.
+- Tested cancelling a draft, failed payment and retry, pending verification, full refund, restarting, setup expansion, a partial refund example and downloading a PDF at both widths.
+- At 375 and 1280 px, checked navigation, guide anchors, tax clauses, plan selection, invalid price handling, GST, browser history, booking changes, payout dates, payment method selection, confirmation and receipt.
+- A ₹723.50 appointment reached checkout at ₹733.50. A product at the same price stayed at ₹723.50. A free order skipped payment methods.
+- Checked four footer groups and mobile expansion. The footer uses recreated motion and icons. Pixel parity and live external destinations were not tested.
 
-The mobile menu opened and closed. Card selection carried through simulated confirmation and receipt. The Host Fees link opened the calculator. Browser Back restored the ₹723.50 estimate and GST selection. Digital products skipped scheduling, and free orders skipped payment selection.
+## Submission status
 
-Six Node tests cover the published examples, the fee threshold and gateway base, PAN and GST, digital sales, free bookings, and invalid amounts. No payment was made.
-Changing to Quick question on 20 January at 11:30 am carried the ₹250 price and zero guest fee through checkout and receipt.
+Both page sizes, component states and rationales are linked in the [README](../README.md). GitHub Issues is enabled for review. The Vercel deployment and verification of preview comments are separate submission steps.

@@ -1,8 +1,5 @@
-import { useState, useRef, useLayoutEffect } from "react";
-import { ArrowLeft, Check, Clock3, ReceiptText, X } from "lucide-react";
-import { Line, money } from "./shared";
-import { quote } from "./fees.mjs";
-
+import { Check, Clock3, Video } from "lucide-react";
+import { money } from "./shared";
 const services = [
   { title: "Discovery call", duration: 30, price: 150000 },
   { title: "Quick question", duration: 10, price: 25000 },
@@ -43,166 +40,87 @@ export function slot({ date, time }: Booking) {
     times[time]
   );
 }
+
 export function BookingEditor({
   booking,
   options,
-  apply,
-  close,
+  update,
+  timeStep,
 }: {
   booking: Booking;
   options: typeof services;
-  apply: (next: Booking) => void;
-  close: () => void;
+  update: (next: Booking) => void;
+  timeStep: boolean;
 }) {
-  const [draft, set] = useState(booking);
-
-  const [timeStep, showTimes] = useState(false);
-  const [filter, filterBy] = useState(0);
-  const title = useRef<HTMLHeadingElement>(null);
-  useLayoutEffect(() => {
-    title.current?.focus({ preventScroll: true });
-    title.current?.closest("dialog")?.scrollTo(0, 0);
-  }, [timeStep]);
-  const selected = options[draft.service];
-  const summary = quote(selected.price);
   return (
-    <div className="editor">
-      <button aria-label="Close booking demo" className="close" onClick={close}>
-        <X />
-      </button>
-      <div className="host-name">Priya Nair · Online sessions</div>
-      <h2 ref={title} tabIndex={-1} id="booking-title">
-        {timeStep ? "Choose a time" : "Select a service"}
-      </h2>
-      <ol className="journey">
-        <li aria-current={!timeStep ? "step" : undefined}>1. Service</li>
-        <li aria-current={timeStep ? "step" : undefined}>2. Date &amp; time</li>
-        <li>3. Checkout</li>
-      </ol>
-      <div className="booking-grid">
-        {timeStep ? (
-          <>
-            <div className="month" key="calendar">
-              <h3>January 2027</h3>
-              <div className="dates">
-                {["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].map((d) => (
-                  <small key={d}>{d}</small>
-                ))}
-                {Array.from({ length: 31 }, (_, i) => i + 1).map((d) => (
-                  <button
-                    key={d}
-                    aria-pressed={draft.date === d}
-                    aria-label={d + " January 2027"}
-                    onClick={() => set({ ...draft, date: d })}
-                  >
-                    {d}
-                  </button>
-                ))}
-              </div>
+    <div className="booking-grid">
+      {timeStep ? (
+        <>
+          <div className="month" key="calendar">
+            <h3>January 2027</h3>
+            <div className="dates">
+              {["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].map((d) => (
+                <small key={d}>{d}</small>
+              ))}
+              {Array.from({ length: 31 }, (_, i) => i + 1).map((d) => (
+                <button
+                  key={d}
+                  aria-pressed={booking.date === d}
+                  aria-label={d + " January 2027"}
+                  onClick={() => update({ ...booking, date: d })}
+                >
+                  {d}
+                </button>
+              ))}
             </div>
-            <div key="slots">
-              <h3 className="slot-date">
-                <Clock3 size={17} />
-                {slot(draft).split(" · ")[0]} · IST
-              </h3>
-              <div className="times">
-                {times.map((t, i) => (
-                  <button
-                    key={t}
-                    aria-pressed={draft.time === i}
-                    onClick={() => set({ ...draft, time: i })}
-                  >
-                    {t}
-                    {draft.time === i && <Check size={17} />}
-                  </button>
-                ))}
-              </div>
-              <button className="back-step" onClick={() => showTimes(false)}>
-                <ArrowLeft size={16} /> Change service
-              </button>
-            </div>
-          </>
-        ) : (
-          <>
-            <div key="duration">
-              <h3>Duration</h3>
-              <div className="durations">
-                {["All sessions", "30 min or less", "Over 30 min"].map(
-                  (name, i) => (
-                    <button
-                      className="option"
-                      key={name}
-                      aria-pressed={filter === i}
-                      onClick={() => {
-                        filterBy(i);
-                        if (i && (selected.duration <= 30 ? 1 : 2) !== i)
-                          set({
-                            ...draft,
-                            service: options.findIndex(
-                              (s) => (s.duration <= 30 ? 1 : 2) === i,
-                            ),
-                          });
-                      }}
-                    >
-                      {name}
-                    </button>
-                  ),
-                )}
-              </div>
-            </div>
-            <div key="sessions">
-              <h3>Available services</h3>
-              {options.map(
-                (s, i) =>
-                  (!filter || filter === (s.duration <= 30 ? 1 : 2)) && (
-                    <button
-                      key={s.title}
-                      className="option"
-                      aria-pressed={draft.service === i}
-                      onClick={() => set({ ...draft, service: i })}
-                    >
-                      <span>
-                        {s.title}
-                        <small>
-                          {s.duration} min · {money(s.price)}
-                        </small>
-                      </span>
-                      {draft.service === i && <Check size={18} />}
-                    </button>
-                  ),
-              )}
-            </div>
-          </>
-        )}
-        <div>
-          <section className="ticket" aria-live="polite">
-            <h3>
-              <ReceiptText size={20} />
-              Your booking
+          </div>
+          <div key="slots">
+            <h3 className="slot-date">
+              <Clock3 size={17} />
+              {slot(booking).split(" · ")[0]} · IST
             </h3>
-            <strong>{selected.title}</strong>
+            <div className="times">
+              {times.map((t, i) => (
+                <button
+                  key={t}
+                  aria-pressed={booking.time === i}
+                  onClick={() => update({ ...booking, time: i })}
+                >
+                  {t}
+                  {booking.time === i && <Check size={17} />}
+                </button>
+              ))}
+            </div>
+          </div>
+        </>
+      ) : (
+        <div>
+          <div className="service-host">
+            <span aria-hidden="true">PN</span>
+            <strong>Priya Nair</strong>
             <small>
-              {selected.duration} min · Priya Nair
-              {timeStep && (
-                <>
-                  <br />
-                  {slot(draft)} IST
-                </>
-              )}
+              <Video size={16} /> Online sessions
             </small>
-            <Line name="Service" value={money(summary.price)} />
-            <Line name="Guest fee" value={money(summary.platform)} />
-            <Line name="Total" value={money(summary.total)} strong />
-          </section>
-          <button
-            className="btn pay"
-            onClick={() => (timeStep ? apply(draft) : showTimes(true))}
-          >
-            {timeStep ? "Continue to checkout" : "Choose a time"}
-          </button>
+          </div>
+          {options.map((s, i) => (
+            <button
+              key={s.title}
+              className="option"
+              aria-pressed={booking.service === i}
+              onClick={() => update({ ...booking, service: i })}
+            >
+              <span>
+                {s.title}
+                <small>{s.duration} min</small>
+              </span>
+              <span>
+                {money(s.price)}
+                {booking.service === i && <Check size={18} />}
+              </span>
+            </button>
+          ))}
         </div>
-      </div>
-      <small className="demo-note">Demo only · No live slots or payments</small>
+      )}
     </div>
   );
 }

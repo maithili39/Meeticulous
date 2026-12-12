@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ChevronDown, Menu, X, Search, Plus, Check } from "lucide-react";
+import { ChevronDown, Menu, X, Search, Plus } from "lucide-react";
 
 export const live = "https://meeticulous.com";
 export const payments = "/features/payments";
@@ -121,7 +121,6 @@ export function Header() {
             </div>
           ))}
           <a href={live + "/pricing"}>Pricing</a>
-
         </nav>
         <a
           className="find"
@@ -135,6 +134,23 @@ export function Header() {
         </a>
       </div>
     </header>
+  );
+}
+
+export function Line({
+  name,
+  value,
+  strong = false,
+}: {
+  name: ReactNode;
+  value: ReactNode;
+  strong?: boolean;
+}) {
+  return (
+    <div className={strong ? "line strong" : "line"}>
+      <span>{name}</span>
+      <span>{value}</span>
+    </div>
   );
 }
 
@@ -160,57 +176,5 @@ export function Questions({
         ))}
       </div>
     </section>
-  );
-}
-
-export function Segmented({
-  options,
-  selected,
-  onChange,
-  label,
-}: {
-  options: string[];
-  selected: number;
-  onChange: (value: number) => void;
-  label: string;
-}) {
-  return (
-    <div className="segment" role="group" aria-label={label}>
-      {options.map((name, i) => (
-        <button
-          key={name}
-          aria-pressed={selected === i}
-          onClick={() => onChange(i)}
-        >
-          {name}
-        </button>
-      ))}
-    </div>
-  );
-}
-
-export function Line({
-  name,
-  value,
-  strong = false,
-}: {
-  name: ReactNode;
-  value: ReactNode;
-  strong?: boolean;
-}) {
-  return (
-    <div className={strong ? "line strong" : "line"}>
-      <span>{name}</span>
-      <span>{value}</span>
-    </div>
-  );
-}
-
-export function CheckItem({ children }: { children: ReactNode }) {
-  return (
-    <span className="check">
-      <Check size={15} strokeWidth={3} />
-      {children}
-    </span>
   );
 }

@@ -1,52 +1,48 @@
-# Meeticulous Payments and Host Fees
+# Meeticulous • Host Fees and Payments
 
-A React, TypeScript and Vite redesign for hosts in India. Compare Starter and Pro first, then preview guest checkout at the same price.
+Compare a host's earnings, then preview what the guest pays. Each page also opens independently. All checkout actions are simulated.
 
-| Page | Private preview | Mobile | Desktop |
-|---|---|---|---|
-| Category 1 · Payments | [Demo](https://meeticulous-warm-introduction.limbersaffron17.chatgpt.site/features/payments) | [375px](docs/screenshots/payments-375.jpg) | [1280px](docs/screenshots/payments-1280.jpg) |
-| Category 2 · Host Fees | [Calculator](https://meeticulous-warm-introduction.limbersaffron17.chatgpt.site/host-fees) | [375px](docs/screenshots/host-fees-375.jpg) | [1280px](docs/screenshots/host-fees-1280.jpg) |
+[Repository](https://github.com/maithili39/Meeticulous) · [Leave design feedback](https://github.com/maithili39/Meeticulous/issues/new?template=design-feedback.md) · [Original page review](docs/AUDIT.md) · [Test notes](docs/QA.md)
 
-[Comment on GitHub](https://github.com/maithili39/Meeticulous/issues/new/choose) · [Component guide](https://meeticulous-warm-introduction.limbersaffron17.chatgpt.site/design-system) · [Source review](docs/AUDIT.md) · [Checks](docs/QA.md)
+## Screens
 
-## Payments rationale
+| Page | Local route | Mobile | Desktop |
+| --- | --- | --- | --- |
+| Host Fees · Category 2 | [/host-fees](http://127.0.0.1:5173/host-fees) | [375 px](docs/screenshots/host-fees-375.jpg) | [1280 px](docs/screenshots/host-fees-1280.jpg) |
+| Payments · Category 1 | [/features/payments](http://127.0.0.1:5173/features/payments) | [375 px](docs/screenshots/payments-375.jpg) | [1280 px](docs/screenshots/payments-1280.jpg) |
 
-- Hosts need to know when a client pays and when the funds become available.
-- The original checkout and payout calculator start with different amounts, making the money harder to follow.
-- The interactive checkout shows payment choices, confirmation and a receipt in one place.
-- A three-step explanation distinguishes booking confirmation from payout release.
-- The fee estimate carries the selected service type and price into checkout.
+## Design rationale
 
-## Host Fees rationale
+### Host Fees
 
-- Hosts setting prices have to compare two separate worked examples and interpret several exceptions.
-- Price and monthly volume update the plan recommendation and show the selected payout line by line.
-- The service type changes the calculation and hides irrelevant tax controls.
-- Explanations cover thresholds, KYC, adjustments and refunds alongside the official agreement.
+- Hosts and accountants had to combine rates from a long schedule to check a single payout.
+- A calculator compares plans at the host's monthly volume and itemises the deductions.
+- The host guide keeps setup visible and opens the relevant tax or refund clause on demand.
 
-## Category 1 components
+### Payments
 
-| Component | Variations |
-|---|---|
-| Checkout | UPI, card, net banking or wallet. Confirmation and receipt retain the method. |
-| BookingEditor | Service selection, dates, time slots and editable booking summary |
-| Line | Standard charge, emphasised total or guest payment |
-| PayoutBreakdown | Appointment deductions or all-in product fee, with an itemised guest total and host payout |
-| PlanCard | Default, recommended, selected, and recommended plus selected |
-| Timeline | Payment, held transfer and release with a dated example |
-| Tooltip | Closed label and expanded plain-language definition |
-| FAQ item | Independently collapsed or expanded answer |
-| Header | Desktop dropdowns, mobile menu, outside click and Escape |
-| Footer | Scrolling feature strip, responsive link groups, animated wordmark, reduced-motion mode |
+- Hosts evaluating checkout had to piece together the guest total and payout timing.
+- A single column shows the booking, fee and total before asking guests to choose a payment method.
+- The receipt itemises the charge, and the timeline follows the selected session so hosts can see when funds are due.
 
-## Development
+## Payments component breakdown
 
-Use Node 20.15+ and npm. Run `npm ci`, `npm run dev`, `npm test` and `npm run build`. Serve dist with a fallback to index.html. Routes are `/features/payments`, `/host-fees` and `/design-system`. The root opens Payments.
+| Component | States and behaviour |
+| --- | --- |
+| [BookingEditor](src/Booking.tsx) | **Edit booking** opens a draft. Choose a service on [mobile](docs/screenshots/booking-375.jpg) or [desktop](docs/screenshots/booking-1280.jpg). Select a time on [mobile](docs/screenshots/time-375.jpg) or [desktop](docs/screenshots/time-1280.jpg). Continue applies both choices and updates the payout date. Cancel discards both changes. |
+| [Checkout](src/Payments.tsx) | Starts at review with the price, fee and total visible. Products bypass scheduling and free orders bypass payment. Use the optional outcome menu to simulate pending verification, failure with retry or a full refund. The [confirmation](docs/screenshots/confirmation.jpg) leads to an [itemised receipt](docs/screenshots/receipt.jpg) with a locally generated sample PDF. |
+| [SetupSteps](src/Payments.tsx) | Expand “How to start accepting payments” for identity verification, bank connection and booking link setup. Hidden for free orders. |
+| [SampleReceipt](src/Payments.tsx) | Download a [locally generated PDF](src/receipt.ts) or restart. Includes a demo disclaimer and the selected method. Generation errors allow a retry. |
+| [PaymentMethods](src/Payments.tsx) | UPI selected initially. Card, net banking and wallet are mutually exclusive. Free orders skip this step. |
+| [Line](src/shared.tsx) | Standard charge, conditional fee or bold total. Reused for the receipt and payout breakdown. |
+| [Timeline](src/Payments.tsx) | Paid appointments show checkout, session end and estimated release in IST. Expand for hold conditions. Pending, failed and refunded attempts hide the release estimate. |
+| [Questions](src/shared.tsx) | Closed by default. Each answer expands independently. Change the cancellation example to see the estimated refund. |
+| [Header](src/shared.tsx) and [Footer](src/Footer.tsx) | Desktop menus, mobile navigation and expandable mobile footer groups. |
 
-The checkout simulates a payment locally. No credentials or transaction details are collected. The calculator uses integer paise, rounds each deduction separately and includes subscription charges only in monthly plan comparisons. Actual processing fees vary. The linked official schedule governs.
+The Host Fees summary responds to price and sale type. Its guest fee changes to zero for products and appointments under ₹300. [Host Fees components](src/Payout.tsx) include PlanCard (default, recommended, selected), PayoutBreakdown (summary and deductions), Setup and Tooltip. Both pages use the [same calculations](src/fees.mjs) in paise.
 
-Brand assets belong to their respective owners. The logo and demo scenario come from Meeticulous. UPI, RuPay and Paytm marks come from Wikimedia Commons. Google Pay, Visa and Mastercard use the Iconify Logos collection. Bricolage Grotesque and Poppins licenses are in public/assets.
+## Run locally
 
-The BookingEditor component opens from Edit booking in the appointment checkout. Sample services, January 2027 dates and IST times demonstrate fee changes. [Service selection](docs/screenshots/booking-1280.jpg) · [Time selection](docs/screenshots/time-1280.jpg) · [Footer](docs/screenshots/footer-1280.jpg).
+Use Node.js 22 and run `npm ci`, then `npm run dev`. Run `npm test` and `npm run build` before using `npm run preview`.
 
-The footer uses the inverse logo and four mascot illustrations from https://meeticulous.com/host-fees for this design exercise.
+Vercel serves `dist` after `npm run build`. For feedback, sign in to GitHub and use the design feedback link above. Include the page and screen width. Feedback is public.

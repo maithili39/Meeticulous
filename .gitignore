@@ -4,4 +4,4 @@ dist/
 .env*
 !.env.example
 *.tar.gz
-.sites-local/
+.vercel/

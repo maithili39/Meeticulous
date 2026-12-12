@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Banknote, Clock, Landmark, CheckCircle2, Plus } from "lucide-react";
+import { CheckCircle2, Plus } from "lucide-react";
 import { Line, money, payments } from "./shared";
 import { parsePrice, quote } from "./fees.mjs";
 import "./payout.css";
@@ -23,77 +23,6 @@ export function Tooltip({ term }: { term: keyof typeof definitions }) {
   );
 }
 
-import { defaultBooking, sessionEnd, type Booking } from "./Booking";
-export function Timeline({
-  booking = defaultBooking,
-  duration = 30,
-}: {
-  booking?: Booking;
-  duration?: number;
-}) {
-  const end = sessionEnd(booking, duration);
-  const release = new Date(end);
-  release.setDate(release.getDate() + 1);
-  const formatTime = (date: Date) =>
-    date.toLocaleString("en-IN", {
-      day: "numeric",
-      month: "short",
-      hour: "numeric",
-      minute: "2-digit",
-      hour12: true,
-    });
-  return (
-    <section id="payout-timing" className="release">
-      <div className="release-intro">
-        <h2>When you get paid</h2>
-        <p>
-          Usually <strong>24 hours</strong> after your session ends.
-        </p>
-      </div>
-      <div>
-        <ol
-          className="release-path"
-          aria-label="Example payout in Indian Standard Time"
-        >
-          <li>
-            <span>
-              <Banknote />
-            </span>
-            <strong>Guest pays</strong>
-            <small>At checkout</small>
-          </li>
-          <li>
-            <span>
-              <Clock />
-            </span>
-            <strong>Session ends</strong>
-            <small>{formatTime(end)}</small>
-          </li>
-          <li>
-            <span>
-              <Landmark />
-            </span>
-            <strong>Payout released</strong>
-            <small>{formatTime(release)}</small>
-          </li>
-        </ol>
-        <details className="release-info">
-          <summary>
-            How the hold works <Plus size={16} />
-          </summary>
-          <p>
-            Payment is held from booking until release. Incomplete verification
-            or a dispute can delay it. Example times are in IST.
-          </p>
-          <div className="term-row">
-            <Tooltip term="Razorpay Route" />
-            <Tooltip term="Linked Account" />
-          </div>
-        </details>
-      </div>
-    </section>
-  );
-}
 export function Setup() {
   return (
     <ul className="setup-list" aria-label="Set up paid bookings">
@@ -179,7 +108,7 @@ export function PlanCard({
         <h3>{pro ? "Pro" : "Starter"}</h3>
         {recommended && <span className="plan-badge">Recommended</span>}
       </div>
-      <p>{product ? (pro ? "6%" : "12%") : pro ? "0%" : "9%"} commission</p>
+
       {net !== undefined && (
         <p>
           <strong>{money(net, true)}</strong> net / month
@@ -202,14 +131,14 @@ export function PlanCard({
 
 export function PayoutCalculator({
   price: initial = "1000",
-  hostView = false,
+
   onCheckout,
 }: {
   price?: string;
-  hostView?: boolean;
-  onCheckout?: (href: string) => void;
+
+  onCheckout: (href: string) => void;
 }) {
-  const saved = hostView ? history.state?.estimate : undefined;
+  const saved = history.state?.estimate;
   const [priceInput, setPrice] = useState<string>(saved?.priceInput ?? initial);
   const [volumeInput, setVolume] = useState<string>(saved?.volumeInput ?? "3");
   const [product, setProduct] = useState<boolean>(saved?.product ?? false);
@@ -226,7 +155,6 @@ export function PayoutCalculator({
       ? payments
       : payments + "?price=" + price / 100 + (product ? "&type=product" : "");
   useEffect(() => {
-    if (!hostView) return;
     history.replaceState(
       {
         ...history.state,
@@ -242,9 +170,8 @@ export function PayoutCalculator({
       },
       "",
     );
-    onCheckout?.(href);
+    onCheckout(href);
   }, [
-    hostView,
     priceInput,
     volumeInput,
     product,
@@ -318,7 +245,7 @@ export function PayoutCalculator({
           <small>Enter a whole number from 0 to 9,999.</small>
         )}
       </label>
-      {!hostView && billing}
+
       {!product && (
         <>
           <details className="tax-options">
@@ -378,8 +305,27 @@ export function PayoutCalculator({
       ))}
     </div>
   );
-  if (hostView)
-    return (
+
+  return (
+    <>
+      <dl className="fee-numbers" aria-label="Current fees">
+        <div>
+          <dt>Guest fee</dt>
+          <dd>
+            {plans
+              ? (plans[0].platform ? "+" : "") + money(plans[0].platform)
+              : "—"}
+          </dd>
+        </div>
+        <div>
+          <dt>Starter commission</dt>
+          <dd>{product ? 12 : 9}%</dd>
+        </div>
+        <div>
+          <dt>Pro commission</dt>
+          <dd>{product ? 6 : 0}%</dd>
+        </div>
+      </dl>
       <section id="plans" className="sheet-grid">
         <div>
           <h2>
@@ -426,36 +372,6 @@ export function PayoutCalculator({
           )}
         </div>
       </section>
-    );
-  return (
-    <section id="plans" className="decision-section">
-      <h2>Which plan costs less?</h2>
-      <div className="break-even">
-        <strong>Pro break-even for appointments</strong>
-        <span>
-          ₹2,212/month on monthly Pro · ₹1,111/month on annual Pro in listed
-          sales.
-        </span>
-      </div>
-      <div className="decision-layout">
-        {controls}
-        <div>
-          {choices}
-          <small aria-live="polite">
-            {difference === 0
-              ? "Both plans cost the same at this volume. "
-              : winner !== null
-                ? "Recommended: " + (winner ? "Pro" : "Starter") + ". "
-                : ""}
-            {annual ? "Annual subscription averaged over 12 months. " : ""}
-            Compare appointment gateway fees at an estimated 2%, using the
-            advertised Pro prices.
-          </small>
-          {plans && (
-            <PayoutBreakdown result={plans[active]} product={product} />
-          )}
-        </div>
-      </div>
-    </section>
+    </>
   );
 }

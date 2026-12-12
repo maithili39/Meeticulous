@@ -158,7 +158,7 @@ function Wordmark() {
               <img
                 alt=""
                 loading="lazy"
-                src={"/assets/footer" + mascot + ".webp"}
+                src={"/assets/footer" + mascot + "-110.webp"}
               />
             )}
           </span>
@@ -167,12 +167,16 @@ function Wordmark() {
     </div>
   );
 }
-export function Footer() {
+export function Footer({
+  action = "Get started for free",
+}: {
+  action?: string;
+}) {
   const [expanded, toggle] = useState("");
   return (
     <footer>
       <a className="join" href={start}>
-        Get started for free{" "}
+        {action}{" "}
         <span>
           <ArrowUpRight size="54%" />
         </span>

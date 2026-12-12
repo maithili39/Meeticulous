@@ -1,0 +1,594 @@
+.payment-preview {
+  position: relative;
+  isolation: isolate;
+  background: var(--cream);
+  border-bottom: 1px solid var(--border);
+  padding: clamp(28px, 3vw, 48px) 0 44px;
+}
+.payment-intro {
+  text-align: center;
+  margin: 0 auto 26px;
+  text-wrap: balance;
+}
+.payment-intro h1 {
+  font-size: clamp(2.35rem, 5vw, 4rem);
+  line-height: 1.08;
+  margin-bottom: 12px;
+}
+.scene {
+  max-width: 620px;
+  margin: auto;
+}
+.preview-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+  padding: 16px 5%;
+  background: #fbf5f3;
+  border-bottom: 1px solid var(--border);
+  border-radius: 18px 18px 0 0;
+  margin: 0 -5.56% 20px;
+}
+.preview-label h2 {
+  font-size: 1.3rem;
+  letter-spacing: -0.025em;
+  color: var(--wine);
+}
+.booking .tile {
+  flex: none;
+}
+.method-label {
+  font-size: 0.9rem;
+  margin: 12px 0 0;
+}
+.paper > .strong + .pay {
+  margin-top: 18px;
+}
+.methods button:hover {
+  border-color: var(--wine);
+}
+.checkout .line {
+  flex-wrap: wrap;
+  font-variant-numeric: tabular-nums;
+}
+.checkout .line span:last-child {
+  margin-left: auto;
+}
+.brands {
+  display: flex;
+  align-items: center;
+  max-width: 820px;
+  justify-content: space-evenly;
+  gap: 30px;
+  padding: 40px 0;
+  border-bottom: 1px solid var(--border);
+}
+.brands img {
+  width: 90px;
+  height: 31px;
+  object-fit: contain;
+  max-width: 100%;
+}
+.brands img:nth-child(3) {
+  width: 82px;
+}
+.brands img:nth-child(4) {
+  width: 73px;
+}
+.brands img:nth-child(5) {
+  height: 40px;
+}
+.release,
+.faq {
+  max-width: 820px;
+}
+.release {
+  text-align: center;
+  margin: 44px auto 0;
+  background: var(--cream);
+  padding: 36px 24px 20px;
+  border-radius: 20px;
+}
+.release-intro p {
+  margin: 10px auto 28px;
+  text-wrap: balance;
+}
+.release-intro strong {
+  color: var(--wine);
+}
+.release-path {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 0;
+  list-style: none;
+  margin: 0;
+}
+.release-path:before {
+  content: "";
+  position: absolute;
+  top: 26px;
+  left: 16.67%;
+  right: 16.67%;
+  border-top: 2px dashed #cb909e;
+}
+.release-path li {
+  position: relative;
+  display: grid;
+  text-align: center;
+  justify-items: center;
+  gap: 4px;
+  line-height: 1.3;
+  font-size: 0.9rem;
+}
+.release-path li > span {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 54px;
+  height: 54px;
+  color: var(--wine);
+  background: white;
+  box-shadow: 0 4px 14px #640b2410;
+  margin-bottom: 10px;
+}
+.release-path li:last-child > span {
+  background: var(--wine);
+  color: white;
+}
+.release-info {
+  border: 0;
+  margin: 12px auto 0;
+  font-size: 0.84rem;
+}
+.release-info > summary {
+  color: var(--wine);
+  padding: 10px;
+  justify-content: center;
+  gap: 6px;
+}
+.release-info > p {
+  padding-bottom: 0;
+}
+.faq {
+  padding-block: 48px 70px;
+}
+.faq h2 {
+  text-align: center;
+  margin-bottom: 16px;
+}
+.faq a {
+  color: var(--wine);
+  text-decoration: underline;
+}
+@media (max-width: 720px) {
+  .brands {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    justify-items: center;
+    gap: 20px;
+  }
+}
+@media (max-width: 600px) {
+  .payment-intro p {
+    font-size: 0.9rem;
+  }
+  .payment-preview {
+    padding-bottom: 28px;
+  }
+  .booking .edit {
+    max-width: 64px;
+  }
+  .methods {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .methods button {
+    flex-direction: row;
+    height: 48px;
+    font-size: 0.79rem;
+  }
+  .methods img {
+    width: 40px;
+  }
+  .release {
+    text-align: left;
+  }
+  .faq h2 {
+    text-align: left;
+  }
+  .brands {
+    padding: 24px 0;
+  }
+  .brands img {
+    height: 24px;
+    width: 72px !important;
+  }
+  .faq {
+    padding-block: 28px 40px;
+  }
+  .release {
+    padding: 24px 18px;
+    margin: 32px auto 0;
+  }
+  .release-intro {
+    text-align: left;
+  }
+  .release-intro p {
+    margin: 10px 0 24px;
+  }
+  .release-path {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .release-path:before {
+    top: 25px;
+    bottom: 25px;
+    left: 22px;
+    border-left: 2px dashed #cb909e;
+    border-top: 0;
+  }
+  .release-path li {
+    grid-template-columns: 46px 1fr;
+    column-gap: 15px;
+    justify-items: start;
+    text-align: left;
+  }
+  .release-path li > span {
+    width: 46px;
+    height: 46px;
+    grid-row: span 2;
+    margin: 0;
+  }
+  .release-info > summary {
+    justify-content: start;
+    padding-left: 0;
+  }
+}
+
+.payment-setup {
+  border: 0;
+  max-width: 450px;
+  margin: 4px auto 0;
+  font-size: 0.88rem;
+}
+.payment-setup summary,
+.outcomes summary {
+  justify-content: center;
+  color: var(--wine);
+  padding: 12px 0;
+  gap: 8px;
+}
+.payment-setup ol {
+  margin: 0 auto;
+  padding: 8px 0;
+  width: fit-content;
+}
+.payment-setup li {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.payment-setup li svg {
+  color: var(--wine);
+  width: 20px;
+  flex: none;
+}
+
+.preview-label h2 {
+  scroll-margin-top: 54px;
+  outline: none;
+}
+.progress-steps {
+  margin: 0 0 18px;
+  display: flex;
+  list-style: none;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+.progress-steps li {
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 8px;
+  flex: 1;
+  text-align: center;
+}
+.progress-steps [aria-current] {
+  color: var(--wine);
+  border-color: currentColor;
+  font-weight: 600;
+}
+.quiet {
+  display: block;
+  margin: 14px auto 0;
+  min-height: 40px;
+  color: var(--wine);
+  font-weight: 600;
+  font-size: 0.86rem;
+}
+.quiet:hover {
+  text-decoration: underline;
+}
+.booking-grid + .pay,
+.receipt-end + .pay {
+  margin-top: 18px;
+}
+.outcomes {
+  font-size: 0.83rem;
+  border: 0;
+  margin: 8px auto -10px;
+}
+.outcomes label,
+.refund-example label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+.outcomes select,
+.refund-example select {
+  font: inherit;
+  font-weight: 400;
+  min-width: 0;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  background: white;
+  color: var(--ink);
+  min-height: 44px;
+}
+.refund-example {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  background: var(--cream);
+  border-radius: 14px;
+  margin: 0 0 14px;
+  font-size: 0.9rem;
+}
+.refund-example strong {
+  color: var(--wine);
+}
+.paid > svg {
+  width: 38px;
+  height: 38px;
+}
+.paid.failed svg {
+  color: var(--wine);
+}
+.paid.pending svg {
+  color: #82520e;
+}
+@media (max-width: 480px) {
+  .progress-steps {
+    font-size: 0.74rem;
+  }
+  .progress-steps li:nth-child(2) {
+    flex: 1.35;
+  }
+  .payment-setup {
+    font-size: 0.8rem;
+  }
+  .refund-example {
+    padding: 10px;
+    font-size: 0.82rem;
+  }
+}
+
+.payment-preview:before,
+.payment-lines {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+.payment-preview:before {
+  content: "";
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    #a61640,
+    var(--wine) 50%,
+    #680820
+  );
+}
+.payment-lines {
+  fill: none;
+  stroke: #ffb3c6;
+  stroke-width: 1;
+  opacity: 0.27;
+}
+.payment-intro,
+.payment-intro p,
+.payment-setup summary {
+  color: white;
+}
+.payment-intro em {
+  color: #ffd5d9;
+}
+.payment-setup summary {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-color: #ffc2cf;
+}
+.payment-setup[open] {
+  background: white;
+  border-radius: 16px;
+  color: var(--ink);
+  margin-top: 14px;
+  padding: 0 16px 8px;
+  box-shadow: 0 6px 20px #45021a22;
+}
+.payment-setup[open] summary,
+.payment-setup li svg {
+  color: var(--wine);
+}
+.payment-preview .paper {
+  box-shadow:
+    0 16px 42px #51021b1a,
+    0 4px 9px #51021b0a;
+}
+.preview-label {
+  background: #fff8f5;
+  border-bottom: 1px dashed #dfbbbf;
+}
+.preview-label h2 {
+  font-size: 1.55rem;
+}
+.booking-grid .option[aria-pressed="true"] {
+  background: #fff2f5;
+  color: var(--wine);
+  box-shadow: inset 0 0 0 1px var(--wine);
+}
+.option[aria-pressed="true"] small {
+  color: var(--muted);
+}
+.option {
+  padding: 15px 16px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .payment-preview .paper {
+    animation: checkout-enter 0.25s ease-out;
+  }
+  @keyframes checkout-enter {
+    from {
+      opacity: 0.6;
+      transform: translateY(6px);
+    }
+  }
+}
+@media (max-width: 600px) {
+  .payment-intro {
+    margin-bottom: 16px;
+  }
+  .option {
+    padding: 12px 10px;
+  }
+  .preview-label h2 {
+    font-size: 1.28rem;
+  }
+}
+
+.service-host,
+.service-host small,
+.preview-safe {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.service-host {
+  margin-bottom: 15px;
+  font-size: 0.94rem;
+}
+.service-host > span {
+  display: grid;
+  place-items: center;
+  background: var(--blush);
+  color: var(--wine);
+  font-weight: 600;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 0.82rem;
+}
+.service-host small {
+  margin-left: auto;
+}
+.privacy-note {
+  text-align: center;
+  margin: 0 auto 14px;
+  font-size: 0.8rem;
+}
+@media (max-width: 440px) {
+  .service-host small {
+    font-size: 0.72rem;
+  }
+  .service-host {
+    font-size: 0.84rem;
+    flex-wrap: wrap;
+  }
+  .service-host > span {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+.payment-preview {
+  padding-top: clamp(16px, 3vh, 34px);
+}
+.payment-intro h1 {
+  margin-bottom: 0;
+  font-size: clamp(2rem, 4.25vw, 3.65rem);
+}
+.payment-intro {
+  margin-bottom: 12px;
+}
+.payment-setup {
+  margin-top: 0;
+}
+.preview-label {
+  padding-block: 12px;
+  margin-bottom: 14px;
+}
+@media (max-height: 810px) {
+  .payment-preview {
+    padding-top: 16px;
+  }
+  .payment-intro {
+    margin-bottom: 6px;
+  }
+  .payment-intro h1 {
+    font-size: clamp(1.85rem, 4vw, 2.75rem);
+  }
+  .preview-label {
+    padding-block: 9px;
+    margin-bottom: 10px;
+  }
+  .checkout .booking {
+    padding-bottom: 9px;
+    margin-bottom: 6px;
+  }
+  .checkout .line {
+    padding: 3px 0;
+  }
+  .method-label {
+    margin-top: 6px;
+  }
+  .methods {
+    margin: 6px 0 8px;
+  }
+  .privacy-note {
+    margin-bottom: 9px;
+  }
+}
+@media (max-width: 600px) and (max-height: 810px) {
+  .preview-label h2 {
+    font-size: 1.08rem;
+  }
+  .preview-safe {
+    font-size: 0.71rem;
+  }
+  .methods button {
+    height: 44px;
+  }
+}
+@media (max-height: 700px) {
+  .payment-intro h1 {
+    font-size: clamp(1.5rem, 6.5vw, 2.4rem);
+  }
+  .payment-preview .payment-setup summary {
+    padding-block: 9px;
+  }
+  .checkout .pay {
+    position: sticky;
+    bottom: 8px;
+    z-index: 1;
+    box-shadow: 0 0 0 5px white;
+  }
+}

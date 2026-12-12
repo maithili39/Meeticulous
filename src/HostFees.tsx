@@ -71,7 +71,7 @@ export function HostFees({
               </a>
             </p>
           </div>
-          <PayoutCalculator price={price} hostView onCheckout={onCheckout} />
+          <PayoutCalculator price={price} onCheckout={onCheckout} />
         </div>
       </section>
 
@@ -88,7 +88,26 @@ export function HostFees({
             <Setup />
           </div>
           <div className="guide-rows">
-            <details id="statement">
+            <details name="host-help" id="payouts">
+              <summary>
+                When will I get paid? <Plus />
+              </summary>
+              <p>
+                Appointment payouts usually release{" "}
+                <strong>24 hours after the scheduled end</strong>. A session
+                ending 16 January at 5 pm IST would typically release around 17
+                January at 5 pm IST.
+              </p>
+              <p>
+                Incomplete verification or a dispute may delay release.
+                Requested payouts start at ₹100.
+              </p>
+              <div className="term-row">
+                <Tooltip term="Razorpay Route" />
+                <Tooltip term="Linked Account" />
+              </div>
+            </details>
+            <details name="host-help" id="statement">
               <summary>
                 Read my statement <Plus />
               </summary>
@@ -98,7 +117,7 @@ export function HostFees({
               </p>
               <a href="#schedule-6">Statements and invoices · §6</a>
             </details>
-            <details id="taxes">
+            <details name="host-help" id="taxes">
               <summary>
                 Check taxes <Plus />
               </summary>
@@ -112,7 +131,7 @@ export function HostFees({
               </div>
               <a href="#schedule-3">Read section 3 on tax withholding</a>
             </details>
-            <details id="cancellations">
+            <details name="host-help" id="cancellations">
               <summary>
                 Cancellations and refunds <Plus />
               </summary>
@@ -136,7 +155,7 @@ export function HostFees({
               </table>
               <a href={live + "/refund"}>Refund and cancellation policy ↗</a>
             </details>
-            <details id="terms" className="schedule">
+            <details name="host-help" id="terms" className="schedule">
               <summary>
                 Full fee schedule <Plus />
               </summary>
