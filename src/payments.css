@@ -612,19 +612,7 @@
   font-size: clamp(2rem, 4vw, 3.2rem);
   margin-bottom: 12px;
 }
-.benefit-rows summary > span {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-.benefit-rows summary small {
-  color: var(--wine);
-  font-variant-numeric: tabular-nums;
-  font-weight: 600;
-}
-.benefit-rows details p {
-  padding-left: 36px;
-}
+
 .fee-reference {
   display: flex;
   align-items: center;
@@ -649,9 +637,7 @@
   .payment-benefits {
     padding-top: 32px;
   }
-  .benefit-rows summary {
-    font-size: 0.88rem;
-  }
+
   .benefits-heading p {
     font-size: 0.9rem;
   }
@@ -660,5 +646,61 @@
   }
   .fee-reference small {
     font-size: 0.76rem;
+  }
+}
+
+.benefit-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+.benefit-steps li {
+  position: relative;
+  display: flex;
+  gap: 18px;
+  padding: 22px 24px;
+  border: 1px solid var(--border);
+  background: linear-gradient(115deg, #fff5f5, #fbf5f3);
+  border-radius: 18px;
+}
+.benefit-number {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #e4b8c3;
+  background: white;
+  border-radius: 50%;
+  color: var(--wine);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.benefit-steps h3 {
+  font: 600 1rem/1.45 Poppins;
+  letter-spacing: -0.02em;
+  margin: 0 0 6px;
+}
+.benefit-steps p {
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+@media (max-width: 600px) {
+  .benefit-steps li {
+    padding: 18px 16px;
+    gap: 12px;
+  }
+  .benefit-number {
+    width: 34px;
+    height: 34px;
+    font-size: 0.77rem;
+  }
+  .benefit-steps h3 {
+    font-size: 0.9rem;
+  }
+  .benefit-steps p {
+    font-size: 0.8rem;
   }
 }

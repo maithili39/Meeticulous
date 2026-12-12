@@ -39,7 +39,7 @@ Compare a host's earnings, then preview what the guest pays. Each page also open
 | [Questions](src/shared.tsx) | Closed by default. Each answer expands independently. Change the cancellation example to see the estimated refund. |
 | [Header](src/shared.tsx) and [Footer](src/Footer.tsx) | Desktop menus, mobile navigation and expandable mobile footer groups. |
 
-The Host Fees summary responds to price and sale type. Its guest fee changes to zero for products and appointments under ₹300. [Host Fees components](src/Payout.tsx) include PlanCard (default, recommended, selected), PayoutBreakdown (summary and deductions), Setup and Tooltip. [PaymentBenefits](src/Payments.tsx) uses three disclosures to explain booking confirmation, records and payout tracking. The fee link opens Host Fees, preserving the selected price. Both pages use the [same calculations](src/fees.mjs) in paise.
+The Host Fees summary responds to price and sale type. Its guest fee changes to zero for products and appointments under ₹300. [Host Fees components](src/Payout.tsx) include PlanCard (default, recommended, selected), PayoutBreakdown (summary and deductions), Setup and Tooltip. [PaymentBenefits](src/Payments.tsx) uses three numbered steps to explain booking confirmation, records and payout tracking. The fee link opens Host Fees, preserving the selected price. Both pages use the [same calculations](src/fees.mjs) in paise.
 
 ## Run locally
 

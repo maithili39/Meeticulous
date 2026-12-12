@@ -502,7 +502,7 @@ function PaymentBenefits() {
         </h2>
         <p>Payment, confirmation and records stay connected.</p>
       </div>
-      <div className="benefit-rows">
+      <ol className="benefit-steps">
         {[
           [
             "01",
@@ -520,18 +520,17 @@ function PaymentBenefits() {
             "Payouts appear as held and released in the dashboard. Verification, refunds or disputes can affect release.",
           ],
         ].map(([number, title, body]) => (
-          <details key={number}>
-            <summary>
-              <span>
-                <small>{number}</small>
-                {title}
-              </span>
-              <Plus size={18} />
-            </summary>
-            <p>{body}</p>
-          </details>
+          <li key={number}>
+            <span className="benefit-number" aria-hidden="true">
+              {number}
+            </span>
+            <div>
+              <h3>{title}</h3>
+              <p>{body}</p>
+            </div>
+          </li>
         ))}
-      </div>
+      </ol>
       <a className="fee-reference" href={fees}>
         <span>
           <strong>What will I keep?</strong>
