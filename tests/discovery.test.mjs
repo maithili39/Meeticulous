@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { filterServices } from '../src/discovery.mjs';
+const fixtures=[{id:'a',title:'Mock Interview',description:'Feedback for your next role',host:'Aastha',category:'Career & growth',price:1499},{id:'b',title:'Code review',description:'Review code',host:'Aastha',category:'Tech & development',price:0},{id:'c',title:'Resume Review',description:'Portfolio guidance',host:'Aastha',category:'Career & growth',price:699}];
+test('search is case-insensitive and matches every word across fields',()=>assert.deepEqual(filterServices(fixtures,{query:'  AASTHA interview '}).map(s=>s.id),['a']));
+test('search, category, price, and saved filters compose',()=>assert.deepEqual(filterServices(fixtures,{query:'review',category:'Career & growth',price:'under1000',savedOnly:true,saved:['b','c']}).map(s=>s.id),['c']));
+test('free excludes paid services',()=>assert.deepEqual(filterServices(fixtures,{price:'free'}).map(s=>s.id),['b']));
+test('price sorting preserves original source order',()=>{assert.deepEqual(filterServices(fixtures,{sort:'price-low'}).map(s=>s.id),['b','c','a']);assert.deepEqual(fixtures.map(s=>s.id),['a','b','c']);});
+test('zero-results and resetting filters recover all services',()=>{assert.equal(filterServices(fixtures,{query:'no-such-service'}).length,0);assert.equal(filterServices(fixtures,{}).length,3);});
+test('empty shortlist remains empty and upper price bound is inclusive',()=>{assert.equal(filterServices(fixtures,{savedOnly:true}).length,0);assert.equal(filterServices([{...fixtures[0],price:1000}],{price:'under1000'}).length,1)});
